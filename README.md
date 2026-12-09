@@ -49,7 +49,7 @@ The copy is final and approved: titles and descriptions are word for word from t
 - **Type filter** (second row): View all, Workflows, Agents, Apps. It combines with the team filter.
 - **Search**: matches the title and description. Typing a search resets both filters to All, so it searches the whole library.
 - **Count**: "81 items", updated with the filters. If nothing matches: "No templates match. Try another team or search word."
-- **Pop-up**: opens on card click and closes on a backdrop click or Esc. The page behind doesn't scroll while it's open. "Try it now" (on cards and in the pop-up) is a placeholder link: point it wherever the site's other "Try it now" buttons go.
+- **Pop-up**: opens on card click and closes on a backdrop click or Esc. The page behind doesn't scroll while it's open. The black "Try it now" buttons (in the site header and at the top right of the pop-up) go to https://www.thoughtspot.com/agentspot/try-now. Clicking anywhere on a card opens its pop-up.
 
 ## Style spec
 
