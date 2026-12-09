@@ -52,6 +52,10 @@
     "zendesk": {
       "name": "Zendesk",
       "icon": "assets/connectors/zendesk.svg"
+    },
+    "microsoft": {
+      "name": "Microsoft 365",
+      "icon": "assets/connectors/microsoft.svg"
     }
   },
   "templates": [
@@ -1328,7 +1332,8 @@
         "detail": "every workday"
       },
       "connectors": [
-        "google"
+        "google",
+        "microsoft"
       ],
       "steps": [
         "Reads your sales transaction files: customer, SKU, source document and amount",
@@ -1358,7 +1363,8 @@
         "detail": "every workday"
       },
       "connectors": [
-        "google"
+        "google",
+        "microsoft"
       ],
       "steps": [
         "Reads the journal entry and its supporting files",
@@ -1388,7 +1394,8 @@
         "detail": "every workday"
       },
       "connectors": [
-        "google"
+        "google",
+        "microsoft"
       ],
       "steps": [
         "Reads your forecast, arrangements, plan details and offering mapping files",
@@ -1418,7 +1425,8 @@
         "detail": "every workday"
       },
       "connectors": [
-        "google"
+        "google",
+        "microsoft"
       ],
       "steps": [
         "Reads your sales transactions and your standalone selling price methodology memo",
@@ -1448,7 +1456,8 @@
         "detail": "every workday"
       },
       "connectors": [
-        "google"
+        "google",
+        "microsoft"
       ],
       "steps": [
         "Reads your sales order export for the last two fiscal years",
@@ -1478,7 +1487,8 @@
         "detail": "all week"
       },
       "connectors": [
-        "google"
+        "google",
+        "microsoft"
       ],
       "steps": [
         "Reads your budget vs actual sheet and confirms which columns are which",
@@ -1508,7 +1518,8 @@
         "detail": "all week"
       },
       "connectors": [
-        "google"
+        "google",
+        "microsoft"
       ],
       "steps": [
         "Finds new emails with invoices or receipts attached",
