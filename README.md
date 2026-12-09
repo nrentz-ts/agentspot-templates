@@ -5,7 +5,7 @@ Updates to the Library part of the AgentSpot website: 81 templates (61 agents, 1
 This repo is the working reference for how the library should look and behave. Open the live version, click around, then build it into the website.
 
 > [!WARNING]
-> **The top of the page is a placeholder. Do not ship it.** The site header (the "AgentSpot" text, the Solutions / Library / Pricing / Compare / Resources nav, "Try it now" and "Log in") and the hero ("A digital workforce for every team.") only exist so this page runs on its own. The nav items are not links and "Log in" goes nowhere. Replace both with the real thoughtspot.com header and hero. Everything from the team filters down is the real library.
+> **The top of the page is a placeholder. Do not ship it.** The site header (the "AgentSpot" text, the Solutions / Library / Pricing / Compare / Resources nav, "Try it now" and "Log in") and the hero ("A digital workforce for every team.") only exist so this page runs on its own. The nav items are not links and "Log in" goes nowhere. Replace both with the real thoughtspot.com header and hero, but **keep the search box** that sits at the bottom of the hero: it's part of the library. Everything from the team filters down is the real library.
 
 - **Live version:** https://agentspot-templates.vercel.app/
 - **Run it locally:** from the repo folder, run `npx serve .` and open the URL it prints. (Opening `index.html` straight from disk won't work: the page loads its data with `fetch`.)
@@ -49,8 +49,8 @@ The copy is final and approved: titles and descriptions are word for word from t
 ## Behavior
 
 - **Team filter** (top row of pills): one at a time. "All" shows everything. The row always stays on one line. When the screen is too narrow for all 11 pills, it scrolls sideways (swipe, trackpad or mouse wheel), and a fade with an arrow button appears on whichever side has more pills, so it also works with a plain mouse.
-- **Type filter** (second row, with search on the right): View all, Workflows, Agents, Apps. It combines with the team filter.
-- **Search**: matches the title and description. Typing a search resets both filters to All, so it searches the whole library.
+- **Type filter** (second row): View all, Workflows, Agents, Apps. It combines with the team filter.
+- **Search** (centered in the hero, under the subtitle, 520px wide): matches the title and description. Typing a search resets both filters to All, so it searches the whole library.
 - **Count**: "81 items", updated with the filters. If nothing matches: "No templates match. Try another team or search word."
 - **Template details**: clicking anywhere on a card opens its details. The page behind doesn't scroll while they're open.
   - **Desktop and tablet**: a pop-up that closes on a backdrop click or Esc.
