@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentSpot library, all templates</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+  /* Page */
+  body { margin: 0; background: #FEF3EA; font-family: Geist, system-ui, sans-serif; color: #09090B; }
+  a { color: #4842A6; } a:hover { color: #2f2a80; }
+  .mono { font-family: 'Geist Mono', monospace; }
+
+  /* Site header and hero (placeholder for the real site chrome) */
+  .site-header { max-width: 1392px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+  .site-header nav { display: flex; gap: 28px; font-size: 15px; flex-wrap: wrap; }
+  .site-header nav .active { color: #4842A6; font-weight: 500; }
+  .btn-dark { text-decoration: none; background: #0B1026; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 14px; }
+  .btn-dark:hover { color: #fff; }
+  .btn-light { text-decoration: none; border: 1px solid #E4E0EE; background: #fff; color: #09090B; padding: 10px 18px; border-radius: 999px; font-size: 14px; }
+  .hero { background: linear-gradient(#FDE4D3, #FEF3EA); padding: 72px 24px 56px; text-align: center; }
+  .hero h1 { margin: 0 auto; max-width: 560px; font-family: 'Geist Mono', monospace; font-weight: 500; font-size: 44px; line-height: 54px; letter-spacing: -0.013em; color: #4842A6; }
+  .hero p { margin: 20px auto 0; max-width: 640px; font-size: 17px; line-height: 26px; color: #3F3F46; }
+
+  /* Library: filters and search */
+  main { max-width: 1280px; margin: 0 auto; padding: 32px 40px 80px; box-sizing: border-box; }
+  .filters { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+  .pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pills.functions { flex: 1 1 600px; }
+  .pills.types { margin-top: 12px; font-family: 'Geist Mono', monospace; font-size: 13px; }
+  .pill { border: 1px solid #ECDFD3; background: #fff; color: #09090B; border-radius: 999px; padding: 9px 16px; font: inherit; font-size: 14px; cursor: pointer; }
+  .pills.types .pill { padding: 10px 16px; font-size: 13px; display: flex; align-items: center; gap: 6px; }
+  .pill[aria-pressed="true"] { border-color: #4842A6; background: #F3F2FF; color: #4842A6; }
+  .pill .dot { width: 7px; height: 7px; border-radius: 50%; }
+  .search { display: flex; align-items: center; gap: 8px; width: 272px; height: 40px; box-sizing: border-box; border: 1px solid #ECDFD3; background: #fff; border-radius: 999px; padding: 0 14px; font-size: 14px; color: #71717A; }
+  .search input { border: 0; outline: 0; background: transparent; font: inherit; width: 100%; color: #09090B; }
+  .count { margin: 20px 0 16px; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #A0714F; }
+  .empty { font-size: 15px; color: #5B5B66; }
+  .disclaimer { margin-top: 28px; font-size: 12px; color: #71717A; }
+
+  /* Card */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .card { text-align: left; font: inherit; color: inherit; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; min-height: 270px; padding: 18px; border-radius: 20px; border: 1px solid rgba(247,169,138,.6); background: linear-gradient(#F3F2FF, #fff 55%); transition: box-shadow .15s, transform .15s; }
+  .card:hover { box-shadow: 0 12px 32px rgba(72,66,166,.16); transform: translateY(-2px); }
+  .card:focus-visible { outline: 2px solid #4842A6; outline-offset: 2px; }
+  .card-top { display: flex; flex-direction: column; gap: 12px; }
+  .card-id { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .card-id img { width: 50px; height: 50px; object-fit: contain; }
+  .chip { background: #EEEBFB; border-radius: 999px; padding: 4px 10px; font-family: 'Geist Mono', monospace; font-size: 11px; color: #3F3F46; }
+  .card-title { font-size: 18px; font-weight: 500; line-height: 24px; }
+  .card-desc { font-size: 14px; line-height: 21px; color: #5B5B66; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; text-overflow: ellipsis; }
+  .card-bottom { display: flex; flex-direction: column; gap: 10px; }
+  .card-saved { font-size: 12px; color: #9A9AA5; }
+  .card-row { display: flex; align-items: center; justify-content: space-between; padding-top: 10px; }
+  .logos { display: flex; }
+  .logo { border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(11,16,38,.16); object-fit: contain; margin-right: -6px; }
+  .card .logo { width: 20px; height: 20px; padding: 7px; }
+  .card-cta { border: 1px solid #E4E0EE; background: #fff; border-radius: 999px; padding: 9px 16px; font-size: 14px; }
+
+  /* Pop-up */
+  .overlay { position: fixed; inset: 0; display: flex; justify-content: center; align-items: flex-start; overflow-y: auto; padding: 56px 16px; box-sizing: border-box; z-index: 10; }
+  .overlay[hidden] { display: none; }
+  .backdrop { position: fixed; inset: 0; border: 0; background: rgba(11,16,38,.65); cursor: pointer; }
+  .dialog { position: relative; width: 870px; max-width: 100%; background: #fff; border-radius: 24px; padding: 40px 40px 36px; box-sizing: border-box; box-shadow: 0 24px 64px rgba(11,16,38,.3); }
+  .d-head { display: flex; gap: 18px; align-items: center; }
+  .d-head > img { width: 76px; height: 76px; object-fit: contain; flex-shrink: 0; }
+  .d-head-text { flex: 1; min-width: 0; }
+  .d-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .d-chip { border: 1px solid #F7A98A; border-radius: 999px; padding: 3px 9px; font-family: 'Geist Mono', monospace; font-size: 11px; color: #3F3F46; }
+  .d-head h2 { margin: 10px 0 0; font-size: 24px; font-weight: 500; line-height: 30px; }
+  .d-cta { flex-shrink: 0; text-decoration: none; background: #0B1026; color: #fff; border-radius: 999px; padding: 11px 22px; font-size: 14px; font-weight: 500; }
+  .d-cta:hover { color: #fff; }
+  .d-desc { margin: 22px 0 28px; font-size: 15px; line-height: 25px; color: #5B5B66; }
+  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .tile { background: #F3F2FF; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; }
+  .tile small { font-size: 12px; color: #5B5B66; }
+  .tile b { font-size: 17px; }
+  .tile.logos-tile { flex-direction: row; align-items: center; justify-content: center; gap: 0; }
+  .tile .logo { width: 22px; height: 22px; padding: 8px; }
+  .d-section { margin: 44px 0 24px; display: flex; align-items: center; gap: 14px; font-family: 'Geist Mono', monospace; font-weight: 400; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #4842A6; }
+  .d-section i { flex: 1; height: 1px; background: #E4E0EE; }
+  .d-note { margin: 10px 0 0; font-size: 12px; color: #B4B4BE; }
+  .steps { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .steps li { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 22px; }
+  .steps .n { width: 20px; height: 20px; border-radius: 50%; background: #4842A6; color: #fff; font-size: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <b style="font-size: 18px">AgentSpot</b>
+  <nav><span>Solutions</span><span class="active">Library</span><span>Pricing</span><span>Compare</span><span>Resources</span></nav>
+  <div style="display: flex; gap: 8px"><a href="#" class="btn-dark">Try it now</a><a href="#" class="btn-light">Log in</a></div>
+</header>
+
+<section class="hero">
+  <h1>A digital workforce for every team.</h1>
+  <p>Browse purpose-built agents, workflows, and apps by team. Each one ships with a role, the judgment to act, and the connectors to do real work.</p>
+</section>
+
+<main>
+  <div class="filters">
+    <div class="pills functions" id="functions" role="group" aria-label="Filter by team"></div>
+    <label class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      <input id="search" placeholder="Search the library" aria-label="Search the library">
+    </label>
+  </div>
+  <div class="pills types" id="types" role="group" aria-label="Filter by type"></div>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>No templates match. Try another team or search word.</p>
+  <p class="disclaimer">Avatars and brand logos are the ones on thoughtspot.com/agentspot/library today; the gray-line icons stand for a kind of tool (email, calendar, CRM…). All figures, companies and people are sample content.</p>
+</main>
+
+<div class="overlay" id="overlay" hidden>
+  <button class="backdrop" aria-label="Close template page"></button>
+  <div class="dialog" role="dialog" aria-modal="true" id="dialog"></div>
+</div>
+
+<script>
+// Everything on this page is rendered from data/templates.json and previews/*.html.
+const TYPE_DOTS = { Agent: '#8B7FE8', Workflow: '#F08A4B', App: '#3DBE8B' };
+const TYPE_FILTERS = [['All', 'View all'], ['Workflow', 'Workflows'], ['Agent', 'Agents'], ['App', 'Apps']];
+const state = { fn: 'All', type: 'All', q: '' };
+let DATA;
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const $ = (id) => document.getElementById(id);
+const logosHtml = (keys) => keys.map((k) => DATA.connectors[k])
+  .map((c) => `<img class="logo" src="${c.icon}" alt="${esc(c.name)}" title="${esc(c.name)}">`).join('');
+
+function shown() {
+  const words = state.q.trim().toLowerCase();
+  return DATA.templates.filter((t) => (state.fn === 'All' || t.functions.includes(state.fn))
+    && (state.type === 'All' || t.type === state.type)
+    && (!words || (t.title + ' ' + t.description).toLowerCase().includes(words)));
+}
+
+function renderFilters() {
+  $('functions').innerHTML = ['All', ...DATA.functions].map((f) =>
+    `<button class="pill" data-fn="${esc(f)}" aria-pressed="${state.fn === f}">${esc(f)}</button>`).join('');
+  $('types').innerHTML = TYPE_FILTERS.map(([k, label]) =>
+    `<button class="pill" data-type="${k}" aria-pressed="${state.type === k}">${TYPE_DOTS[k] ? `<i class="dot" style="background: ${TYPE_DOTS[k]}"></i>` : ''}${label}</button>`).join('');
+}
+
+function renderGrid() {
+  const list = shown();
+  $('count').textContent = list.length + (list.length === 1 ? ' item' : ' items');
+  $('empty').hidden = list.length > 0;
+  $('grid').innerHTML = list.map((t) => {
+    // The chip shows the selected team when the template belongs to it, otherwise its first team.
+    const fn = state.fn !== 'All' && t.functions.includes(state.fn) ? state.fn : t.functions[0];
+    return `<button class="card" data-id="${t.id}" aria-haspopup="dialog">
+  <span class="card-top">
+    <span class="card-id"><img src="${t.avatar}" alt=""><span class="chip">${esc(fn)}</span></span>
+    <span class="card-title">${esc(t.title)}</span>
+    <span class="card-desc">${esc(t.description)}</span>
+  </span>
+  <span class="card-bottom">
+    <span class="card-saved"><b>${esc(t.timeSaved.value)}</b> ${esc(t.timeSaved.label)}</span>
+    <span class="card-row"><span class="logos">${logosHtml(t.connectors)}</span><span class="card-cta">Try it now</span></span>
+  </span>
+</button>`;
+  }).join('');
+}
+
+async function openTemplate(id) {
+  const t = DATA.templates.find((x) => x.id === id);
+  const preview = await fetch(t.preview).then((r) => r.text());
+  $('dialog').setAttribute('aria-label', t.title);
+  $('dialog').innerHTML = `
+<div class="d-head">
+  <img src="${t.avatar}" alt="">
+  <div class="d-head-text">
+    <div class="d-chips">${t.functions.map((f) => `<span class="d-chip">${esc(f)}</span>`).join('')}</div>
+    <h2>${esc(t.title)}</h2>
+  </div>
+  <a href="#" class="d-cta">Try it now</a>
+</div>
+<p class="d-desc">${esc(t.description)}</p>
+<div class="tiles">
+  <div class="tile"><small>Time saved</small><b>${esc(t.timeSaved.value)}</b><small>${esc(t.timeSaved.detail)}</small></div>
+  <div class="tile"><small>Free each week</small><b>${esc(t.cadence.value)}</b><small>${esc(t.cadence.detail)}</small></div>
+  <div class="tile logos-tile">${logosHtml(t.connectors)}</div>
+</div>
+<h3 class="d-section"><i></i><span>What you get</span><i></i></h3>
+${preview}
+<p class="d-note">${esc(t.previewNote)}</p>
+<h3 class="d-section"><i></i><span>How it works</span><i></i></h3>
+<ol class="steps">${t.steps.map((s, i) => `<li><span class="n">${i + 1}</span><span>${esc(s)}</span></li>`).join('')}</ol>`;
+  $('overlay').hidden = false;
+  $('overlay').scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+}
+
+function closeTemplate() {
+  $('overlay').hidden = true;
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('click', (e) => {
+  const fn = e.target.closest('[data-fn]'), type = e.target.closest('[data-type]'), card = e.target.closest('.card');
+  if (fn) { state.fn = fn.dataset.fn; renderFilters(); renderGrid(); }
+  else if (type) { state.type = type.dataset.type; renderFilters(); renderGrid(); }
+  else if (card) openTemplate(card.dataset.id);
+  else if (e.target.closest('.backdrop')) closeTemplate();
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('overlay').hidden) closeTemplate(); });
+$('search').addEventListener('input', (e) => {
+  state.q = e.target.value;
+  if (state.q.trim()) { state.fn = 'All'; state.type = 'All'; renderFilters(); } // search looks across the whole library
+  renderGrid();
+});
+
+fetch('data/templates.json').then((r) => r.json()).then((d) => { DATA = d; renderFilters(); renderGrid(); });
+</script>
+</body>
+</html>

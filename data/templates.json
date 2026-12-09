@@ -1,0 +1,2705 @@
+{
+  "functions": [
+    "Customer Success",
+    "Engineering",
+    "Finance",
+    "IT",
+    "Legal",
+    "Marketing",
+    "People and HR",
+    "Product",
+    "Sales",
+    "Productivity"
+  ],
+  "types": [
+    "Agent",
+    "Workflow",
+    "App"
+  ],
+  "connectors": {
+    "google": {
+      "name": "Google Workspace",
+      "icon": "assets/connectors/google.png"
+    },
+    "slack": {
+      "name": "Slack",
+      "icon": "assets/connectors/slack.png"
+    },
+    "notion": {
+      "name": "Notion",
+      "icon": "assets/connectors/notion.png"
+    },
+    "salesforce": {
+      "name": "Salesforce",
+      "icon": "assets/connectors/salesforce.png"
+    },
+    "hubspot": {
+      "name": "HubSpot",
+      "icon": "assets/connectors/hubspot.png"
+    },
+    "docusign": {
+      "name": "DocuSign",
+      "icon": "assets/connectors/docusign.png"
+    },
+    "rippling": {
+      "name": "Rippling",
+      "icon": "assets/connectors/rippling.png"
+    },
+    "gusto": {
+      "name": "Gusto",
+      "icon": "assets/connectors/gusto.png"
+    },
+    "snowflake": {
+      "name": "Snowflake",
+      "icon": "assets/connectors/snowflake.png"
+    },
+    "stripe": {
+      "name": "Stripe",
+      "icon": "assets/connectors/stripe.png"
+    },
+    "ramp": {
+      "name": "Ramp",
+      "icon": "assets/connectors/ramp.png"
+    },
+    "mercury": {
+      "name": "Mercury",
+      "icon": "assets/connectors/mercury.png"
+    },
+    "harvey": {
+      "name": "Harvey",
+      "icon": "assets/connectors/harvey.png"
+    },
+    "mail": {
+      "name": "Email",
+      "icon": "assets/connectors/mail.svg"
+    },
+    "calendar": {
+      "name": "Calendar",
+      "icon": "assets/connectors/calendar.svg"
+    },
+    "sheet": {
+      "name": "Spreadsheet",
+      "icon": "assets/connectors/sheet.svg"
+    },
+    "docs": {
+      "name": "Documents",
+      "icon": "assets/connectors/docs.svg"
+    },
+    "chat": {
+      "name": "Team chat",
+      "icon": "assets/connectors/chat.svg"
+    },
+    "crm": {
+      "name": "CRM",
+      "icon": "assets/connectors/crm.svg"
+    },
+    "tickets": {
+      "name": "Ticketing",
+      "icon": "assets/connectors/tickets.svg"
+    },
+    "code": {
+      "name": "Code repository",
+      "icon": "assets/connectors/code.svg"
+    },
+    "calls": {
+      "name": "Call recordings",
+      "icon": "assets/connectors/calls.svg"
+    },
+    "web": {
+      "name": "Web search",
+      "icon": "assets/connectors/web.svg"
+    },
+    "upload": {
+      "name": "File you attach",
+      "icon": "assets/connectors/upload.svg"
+    }
+  },
+  "templates": [
+    {
+      "id": "run-your-day-from-briefing-to-recap",
+      "title": "Run your day, from briefing to recap",
+      "type": "Agent",
+      "functions": [
+        "Productivity"
+      ],
+      "description": "Gives a leader a morning briefing, triages the inbox with drafted replies, preps meetings, and closes the day with a recap.",
+      "timeSaved": {
+        "value": "~5 hrs",
+        "label": "saved a week",
+        "detail": "a week"
+      },
+      "cadence": {
+        "value": "5 briefings a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "google",
+        "slack",
+        "salesforce"
+      ],
+      "steps": [
+        "Reads your overnight mail, chat mentions and today's calendar",
+        "Ranks what needs you first and drafts replies for your approval",
+        "Preps each meeting with who's attending and where you left off",
+        "Closes the day with what you finished and what's still open"
+      ],
+      "previewNote": "Sample output for a fictional Director of Operations at Sample Co.",
+      "avatar": "assets/avatars/animal-5.webp",
+      "preview": "previews/run-your-day-from-briefing-to-recap.html"
+    },
+    {
+      "id": "turn-a-meeting-into-decisions-and-actions",
+      "title": "Turn a meeting into decisions and actions",
+      "type": "Agent",
+      "functions": [
+        "Productivity"
+      ],
+      "description": "Turns a finished meeting into decisions, owned action items, and a drafted recap for attendees.",
+      "timeSaved": {
+        "value": "~20 min",
+        "label": "saved per meeting",
+        "detail": "per meeting"
+      },
+      "cadence": {
+        "value": "5 meetings a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "google",
+        "calls",
+        "slack",
+        "tickets"
+      ],
+      "steps": [
+        "Finds the meeting on your calendar and its real attendee list",
+        "Reads the transcript or notes, and the chat thread around it",
+        "Pulls out decisions and action items with owners and dates",
+        "Drafts a recap for attendees and task drafts for your tracker"
+      ],
+      "previewNote": "Sample output for a fictional Director of Operations at Sample Co.",
+      "avatar": "assets/avatars/furry-5.webp",
+      "preview": "previews/turn-a-meeting-into-decisions-and-actions.html"
+    },
+    {
+      "id": "chase-the-asks-nobody-answered",
+      "title": "Chase the asks nobody answered",
+      "type": "Agent",
+      "functions": [
+        "Productivity"
+      ],
+      "description": "Ask when you want to clear your follow-ups: finds the requests you made that nobody answered and drafts a nudge for each person.",
+      "timeSaved": {
+        "value": "~30 min",
+        "label": "saved per cleanup",
+        "detail": "per cleanup"
+      },
+      "cadence": {
+        "value": "5 cleanups a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "google",
+        "slack",
+        "tickets"
+      ],
+      "steps": [
+        "Scans your sent mail, chat and tracker for requests from the last 2 weeks",
+        "Drops anything that got a reply or was delivered",
+        "Lists each open ask with who owes it and how long it's waited",
+        "Drafts a nudge per person and sends only the ones you approve"
+      ],
+      "previewNote": "Sample output for a fictional Director of Operations at Sample Co.",
+      "avatar": "assets/avatars/furry-6.webp",
+      "preview": "previews/chase-the-asks-nobody-answered.html"
+    },
+    {
+      "id": "answer-company-questions-from-your-docs",
+      "title": "Answer company questions from your docs",
+      "type": "Agent",
+      "functions": [
+        "Productivity"
+      ],
+      "description": "Answers \"how do we do this, and who owns it?\" from your own documents and tickets, with every answer cited.",
+      "timeSaved": {
+        "value": "~15 min",
+        "label": "saved per question",
+        "detail": "per question"
+      },
+      "cadence": {
+        "value": "5 questions a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "google",
+        "tickets",
+        "slack"
+      ],
+      "steps": [
+        "Takes your question in plain words",
+        "Searches your docs, tickets and the chat you've shared with it",
+        "Writes a short answer and cites the source for each point",
+        "Flags conflicting or outdated docs, and says when nothing was found"
+      ],
+      "previewNote": "Sample output for a fictional Director of Operations at Sample Co.",
+      "avatar": "assets/avatars/furry-7.webp",
+      "preview": "previews/answer-company-questions-from-your-docs.html"
+    },
+    {
+      "id": "see-your-day-in-one-view",
+      "title": "See your day in one view",
+      "type": "App",
+      "functions": [
+        "Productivity"
+      ],
+      "description": "Shows your day in one view: meetings, deals, mentions, and tickets from every source you've connected.",
+      "timeSaved": {
+        "value": "~1 hr",
+        "label": "saved a week",
+        "detail": "a week"
+      },
+      "cadence": {
+        "value": "Use it every day",
+        "detail": "all week"
+      },
+      "connectors": [
+        "google",
+        "salesforce",
+        "slack",
+        "tickets"
+      ],
+      "steps": [
+        "Pulls today's calendar and the emails waiting on your reply",
+        "Adds your open deals, chat mentions and assigned tickets",
+        "Lays it all out as cards on one page",
+        "Shows a connect card for any tool you haven't linked yet"
+      ],
+      "previewNote": "Sample output for a fictional Director of Operations at Sample Co.",
+      "avatar": "assets/avatars/furry-8.webp",
+      "preview": "previews/see-your-day-in-one-view.html"
+    },
+    {
+      "id": "get-a-daily-brief-on-customer-risk",
+      "title": "Get a daily brief on customer risk",
+      "type": "Workflow",
+      "functions": [
+        "Productivity"
+      ],
+      "description": "Every morning, scans company chat and recorded customer calls for revenue risk you haven't heard about, and emails a ranked brief.",
+      "timeSaved": {
+        "value": "~2 hrs",
+        "label": "saved a week",
+        "detail": "a week"
+      },
+      "cadence": {
+        "value": "Runs every workday",
+        "detail": "all week"
+      },
+      "connectors": [
+        "slack",
+        "calls",
+        "google"
+      ],
+      "steps": [
+        "Searches company chat and recorded customer calls from the last 7 days",
+        "Scores each signal for severity and for how likely you already know",
+        "Treats an account that shows up in both as confirmed",
+        "Emails you one ranked brief, with a source for every finding"
+      ],
+      "previewNote": "Sample output for a fictional Director of Operations at Sample Co.",
+      "avatar": "assets/avatars/furry-9-CAZ.webp",
+      "preview": "previews/get-a-daily-brief-on-customer-risk.html"
+    },
+    {
+      "id": "see-who-owes-you-a-reply-every-monday",
+      "title": "See who owes you a reply, every Monday",
+      "type": "Workflow",
+      "functions": [
+        "Productivity"
+      ],
+      "description": "Set it up once and get an email every Monday listing what you asked for that never came back, with a nudge drafted for each person.",
+      "timeSaved": {
+        "value": "~1 hr",
+        "label": "saved a week",
+        "detail": "a week"
+      },
+      "cadence": {
+        "value": "Runs every Monday",
+        "detail": "every week"
+      },
+      "connectors": [
+        "google",
+        "slack",
+        "tickets"
+      ],
+      "steps": [
+        "Looks back 2 weeks through your sent mail and Slack asks",
+        "Keeps only requests with no reply or delivery since",
+        "Drafts a short nudge for each person",
+        "Emails you the list every Monday"
+      ],
+      "previewNote": "Sample output for a fictional Director of Operations at Sample Co.",
+      "avatar": "assets/avatars/head-3.webp",
+      "preview": "previews/see-who-owes-you-a-reply-every-monday.html"
+    },
+    {
+      "id": "draft-your-weekly-status-update",
+      "title": "Draft your weekly status update",
+      "type": "Workflow",
+      "functions": [
+        "Productivity",
+        "Engineering",
+        "Product"
+      ],
+      "description": "Every Friday, drafts your weekly status update from your meetings, docs, and mail, and saves it to your drafts.",
+      "timeSaved": {
+        "value": "~1 hr",
+        "label": "saved a week",
+        "detail": "a week"
+      },
+      "cadence": {
+        "value": "Runs every Friday",
+        "detail": "every week"
+      },
+      "connectors": [
+        "google",
+        "tickets",
+        "code"
+      ],
+      "steps": [
+        "Collects your meetings, the docs you edited and the emails you sent this week",
+        "Adds tickets and code reviews if those tools are connected",
+        "Writes the update under Done, In progress and Blocked",
+        "Saves it to your drafts. It never sends."
+      ],
+      "previewNote": "Sample output for a fictional Director of Operations at Sample Co.",
+      "avatar": "assets/avatars/head-4.webp",
+      "preview": "previews/draft-your-weekly-status-update.html"
+    },
+    {
+      "id": "get-a-brief-before-every-external-meeting",
+      "title": "Get a brief before every external meeting",
+      "type": "Workflow",
+      "functions": [
+        "Productivity",
+        "Sales"
+      ],
+      "description": "Every weekday morning, puts a prep event with a brief on your calendar before each external meeting in the next five days.",
+      "timeSaved": {
+        "value": "~2 hrs",
+        "label": "saved a week",
+        "detail": "a week"
+      },
+      "cadence": {
+        "value": "Runs every workday",
+        "detail": "all week"
+      },
+      "connectors": [
+        "google",
+        "salesforce",
+        "calls",
+        "web"
+      ],
+      "steps": [
+        "Finds meetings in the next 5 workdays with people outside your company",
+        "Looks up the account, past emails with each attendee and recent calls",
+        "Adds company news and anything you still owe them",
+        "Puts a prep event with the brief on your calendar, with no other attendees"
+      ],
+      "previewNote": "Sample output for a fictional Director of Operations at Sample Co.",
+      "avatar": "assets/avatars/head-5.webp",
+      "preview": "previews/get-a-brief-before-every-external-meeting.html"
+    },
+    {
+      "id": "explain-an-incident-to-customers-and-execs",
+      "title": "Explain an incident to customers and execs",
+      "type": "Agent",
+      "functions": [
+        "Customer Success"
+      ],
+      "description": "Rewrites a technical incident report into a clear, jargon-free explanation customers and executives can follow.",
+      "timeSaved": {
+        "value": "~1 hr",
+        "label": "saved per incident",
+        "detail": "per incident"
+      },
+      "cadence": {
+        "value": "5 explainers a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "upload",
+        "google",
+        "tickets"
+      ],
+      "steps": [
+        "Reads the engineering incident report you attach or point to",
+        "Pulls out the timeline, cause, impact and fix",
+        "Rewrites it in plain words for your audience",
+        "Removes internal names and detail, and adds the fix version"
+      ],
+      "previewNote": "Sample output for a fictional customer success manager at Sample Co.",
+      "avatar": "assets/avatars/head-6.webp",
+      "preview": "previews/explain-an-incident-to-customers-and-execs.html"
+    },
+    {
+      "id": "guide-strategic-customer-conversations",
+      "title": "Guide strategic customer conversations",
+      "type": "Agent",
+      "functions": [
+        "Customer Success"
+      ],
+      "description": "Helps customer success managers prepare advice on adoption, technical strategy, and ROI for live customer conversations.",
+      "timeSaved": {
+        "value": "~45 min",
+        "label": "saved per conversation",
+        "detail": "per conversation"
+      },
+      "cadence": {
+        "value": "5 conversations a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "salesforce",
+        "google",
+        "slack",
+        "web"
+      ],
+      "steps": [
+        "Asks who the customer is, who you're meeting and what they want",
+        "Checks the account's usage and recent history",
+        "Shapes the advice for an exec, an analyst or an IT lead",
+        "Gives you an opening, talking points and options to offer"
+      ],
+      "previewNote": "Sample output for a fictional customer success manager at Sample Co.",
+      "avatar": "assets/avatars/head-7.webp",
+      "preview": "previews/guide-strategic-customer-conversations.html"
+    },
+    {
+      "id": "announce-new-features-to-customers",
+      "title": "Announce new features to customers",
+      "type": "Agent",
+      "functions": [
+        "Customer Success"
+      ],
+      "description": "Writes the in-app note, or what's-new post for a release from your changelog or notes, and adjusts the tone for admins or execs.",
+      "timeSaved": {
+        "value": "~1 hr",
+        "label": "saved per release",
+        "detail": "per release"
+      },
+      "cadence": {
+        "value": "5 announcements a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "upload",
+        "google",
+        "slack"
+      ],
+      "steps": [
+        "Reads your release notes or changelog",
+        "Labels each feature GA, Early Access or Beta",
+        "Writes the email, in-app note or what's-new post you pick",
+        "Adjusts the wording for admins or execs"
+      ],
+      "previewNote": "Sample output for a fictional customer success manager at Sample Co.",
+      "avatar": "assets/avatars/human-1.webp",
+      "preview": "previews/announce-new-features-to-customers.html"
+    },
+    {
+      "id": "find-missing-renewal-records-in-your-crm",
+      "title": "Find missing renewal records in your CRM",
+      "type": "Agent",
+      "functions": [
+        "Customer Success"
+      ],
+      "description": "Checks closed-won deals for missing or wrong auto-renewal records and shows a short list to fix.",
+      "timeSaved": {
+        "value": "~2 hrs",
+        "label": "saved per audit",
+        "detail": "per audit"
+      },
+      "cadence": {
+        "value": "5 audits a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "salesforce",
+        "sheet"
+      ],
+      "steps": [
+        "Reads last month's closed-won deals from your CRM or sheet",
+        "Matches each one to its renewal record",
+        "Flags deals with no renewal record or the wrong one",
+        "Shows a short list to fix, with the reason for each"
+      ],
+      "previewNote": "Sample output for a fictional customer success manager at Sample Co.",
+      "avatar": "assets/avatars/human-4-CP4CUw.webp",
+      "preview": "previews/find-missing-renewal-records-in-your-crm.html"
+    },
+    {
+      "id": "sort-your-support-queue-by-urgency",
+      "title": "Sort your support queue by urgency",
+      "type": "Agent",
+      "functions": [
+        "Customer Success"
+      ],
+      "description": "Sorts your open support cases by urgency and tells you which one to start with.",
+      "timeSaved": {
+        "value": "~20 min",
+        "label": "saved per sort",
+        "detail": "per sort"
+      },
+      "cadence": {
+        "value": "5 queue checks a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "tickets",
+        "salesforce",
+        "google"
+      ],
+      "steps": [
+        "Pulls your open cases from your support tool or CRM",
+        "Checks priority, age, status and customer impact",
+        "Sorts them into work first, work today and can wait",
+        "Tells you the one case to start with and why"
+      ],
+      "previewNote": "Sample output for a fictional customer success manager at Sample Co.",
+      "avatar": "assets/avatars/human-5.webp",
+      "preview": "previews/sort-your-support-queue-by-urgency.html"
+    },
+    {
+      "id": "prep-todays-customer-calls",
+      "title": "Prep today's customer calls",
+      "type": "Agent",
+      "functions": [
+        "Customer Success"
+      ],
+      "description": "Builds one view of today's customer calls with account health, recent news, and recent activity for each account.",
+      "timeSaved": {
+        "value": "~1 hr",
+        "label": "saved a day",
+        "detail": "a day"
+      },
+      "cadence": {
+        "value": "5 briefings a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "salesforce",
+        "google",
+        "calls",
+        "web"
+      ],
+      "steps": [
+        "Finds today's customer calls on your calendar",
+        "Pulls each account's health, value and renewal date",
+        "Adds recent emails, calls and public news",
+        "Gives you one view with the key flag for each call"
+      ],
+      "previewNote": "Sample output for a fictional customer success manager at Sample Co.",
+      "avatar": "assets/avatars/legends-1.webp",
+      "preview": "previews/prep-todays-customer-calls.html"
+    },
+    {
+      "id": "track-customer-follow-ups-and-success-plans",
+      "title": "Track customer follow-ups and success plans",
+      "type": "Agent",
+      "functions": [
+        "Customer Success"
+      ],
+      "description": "Scans the last week of chat, email, and calendar for open follow-ups per account and keeps each success plan current.",
+      "timeSaved": {
+        "value": "~1 hr",
+        "label": "saved a week",
+        "detail": "a week"
+      },
+      "cadence": {
+        "value": "5 scans a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "slack",
+        "google",
+        "salesforce"
+      ],
+      "steps": [
+        "Scans the last 7 days of chat, email and calendar",
+        "Groups open items by account: chases, replies owed and promises",
+        "Lists meetings coming up for each account",
+        "Updates the account's success plan when you ask"
+      ],
+      "previewNote": "Sample output for a fictional customer success manager at Sample Co.",
+      "avatar": "assets/avatars/legends-6.webp",
+      "preview": "previews/track-customer-follow-ups-and-success-plans.html"
+    },
+    {
+      "id": "build-a-full-briefing-on-one-customer",
+      "title": "Build a full briefing on one customer",
+      "type": "Agent",
+      "functions": [
+        "Customer Success"
+      ],
+      "description": "Ask about one customer any time and get a cited briefing on adoption, support, health, renewal risk, and stakeholders.",
+      "timeSaved": {
+        "value": "~1 hr",
+        "label": "saved per customer",
+        "detail": "per customer"
+      },
+      "cadence": {
+        "value": "5 briefings a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "salesforce",
+        "tickets",
+        "calls",
+        "slack"
+      ],
+      "steps": [
+        "Finds the customer in your CRM and confirms the account",
+        "Pulls deals, usage, support cases and call notes",
+        "Writes a snapshot and sections on health, risk and stakeholders",
+        "Cites every fact and turns it into a deck if you ask"
+      ],
+      "previewNote": "Sample output for a fictional customer success manager at Sample Co.",
+      "avatar": "assets/avatars/legends-7-CcasDq.webp",
+      "preview": "previews/build-a-full-briefing-on-one-customer.html"
+    },
+    {
+      "id": "track-every-customer-relationship",
+      "title": "Track every customer relationship",
+      "type": "App",
+      "functions": [
+        "Customer Success"
+      ],
+      "description": "Shows one row per customer from your mail and calendar: last contact, next meeting, and what each side is waiting on.",
+      "timeSaved": {
+        "value": "~1 hr",
+        "label": "saved a week",
+        "detail": "a week"
+      },
+      "cadence": {
+        "value": "Use it every day",
+        "detail": "all week"
+      },
+      "connectors": [
+        "google",
+        "salesforce"
+      ],
+      "steps": [
+        "Reads your mail and calendar for the last 30 days and next 2 weeks",
+        "Builds one row per customer company",
+        "Shows last contact, next meeting and open asks both ways",
+        "Flags anyone with no contact in 14 days"
+      ],
+      "previewNote": "Sample output for a fictional customer success manager at Sample Co.",
+      "avatar": "assets/avatars/legends-8.webp",
+      "preview": "previews/track-every-customer-relationship.html"
+    },
+    {
+      "id": "prep-every-business-review-a-week-ahead",
+      "title": "Prep every business review a week ahead",
+      "type": "Workflow",
+      "functions": [
+        "Customer Success"
+      ],
+      "description": "A week before each customer business review on your calendar, adds a prep doc and a prep event.",
+      "timeSaved": {
+        "value": "~2 hrs",
+        "label": "saved per review",
+        "detail": "per review"
+      },
+      "cadence": {
+        "value": "Runs every workday",
+        "detail": "all week"
+      },
+      "connectors": [
+        "google",
+        "salesforce",
+        "calls",
+        "web"
+      ],
+      "steps": [
+        "Finds business reviews on your calendar in the next 7 days",
+        "Gathers emails, meetings, asks and tickets since the last review",
+        "Adds the customer's news and their deal from your CRM",
+        "Saves a prep doc to your drive and adds a prep event with the link"
+      ],
+      "previewNote": "Sample output for a fictional customer success manager at Sample Co.",
+      "avatar": "assets/avatars/legends-9.webp",
+      "preview": "previews/prep-every-business-review-a-week-ahead.html"
+    },
+    {
+      "id": "find-gaps-in-a-test-plan",
+      "title": "Find gaps in a test plan",
+      "type": "Agent",
+      "functions": [
+        "Engineering"
+      ],
+      "description": "Reviews a test plan against the design doc and your QA standards, and lists the missing tests in priority order.",
+      "timeSaved": {
+        "value": "~45 min",
+        "label": "saved per plan",
+        "detail": "per plan"
+      },
+      "cadence": {
+        "value": "5 plans a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "google",
+        "tickets",
+        "upload"
+      ],
+      "steps": [
+        "Reads the design doc, the test plan and your QA standards",
+        "Matches every behavior in the design to a test",
+        "Counts automated and still-pending high-priority tests",
+        "Lists the missing tests in priority order, plus open questions"
+      ],
+      "previewNote": "Sample output for a fictional test plan review at Sample Co.",
+      "avatar": "assets/avatars/animal-5.webp",
+      "preview": "previews/find-gaps-in-a-test-plan.html"
+    },
+    {
+      "id": "draft-a-customer-incident-report",
+      "title": "Draft a customer incident report",
+      "type": "Agent",
+      "functions": [
+        "Engineering"
+      ],
+      "description": "Turns internal engineering findings into a clean, customer-facing incident report that support can send.",
+      "timeSaved": {
+        "value": "~1 hr",
+        "label": "saved per incident",
+        "detail": "per incident"
+      },
+      "cadence": {
+        "value": "5 incidents a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "google",
+        "tickets",
+        "upload"
+      ],
+      "steps": [
+        "Reads your internal root-cause notes and incident timeline",
+        "Pulls out what happened, the impact, the cause and the fix",
+        "Rewrites it in plain language for the customer",
+        "Gives you a ready-to-send report, with no internal details"
+      ],
+      "previewNote": "Sample output for a fictional customer incident at Sample Co.",
+      "avatar": "assets/avatars/furry-5.webp",
+      "preview": "previews/draft-a-customer-incident-report.html"
+    },
+    {
+      "id": "sort-the-on-call-queue-by-severity",
+      "title": "Sort the on-call queue by severity",
+      "type": "Agent",
+      "functions": [
+        "Engineering"
+      ],
+      "description": "Sorts open incidents and urgent bugs by severity and service-level risk, and tells the on-call engineer where to start.",
+      "timeSaved": {
+        "value": "~20 min",
+        "label": "saved per shift",
+        "detail": "per shift"
+      },
+      "cadence": {
+        "value": "5 queue checks a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "tickets",
+        "slack"
+      ],
+      "steps": [
+        "Reads open incidents and urgent bugs from your issue tracker",
+        "Skips tickets waiting on the customer or product team",
+        "Sorts the rest by severity, deadline risk and age",
+        "Shares a short summary in chat, with where to start"
+      ],
+      "previewNote": "Sample output for a fictional on-call queue at Sample Co.",
+      "avatar": "assets/avatars/furry-6.webp",
+      "preview": "previews/sort-the-on-call-queue-by-severity.html"
+    },
+    {
+      "id": "turn-a-design-doc-into-engineering-tasks",
+      "title": "Turn a design doc into engineering tasks",
+      "type": "Agent",
+      "functions": [
+        "Engineering"
+      ],
+      "description": "Reads a feature design doc and proposes a prioritized task list with dependencies and a flow diagram.",
+      "timeSaved": {
+        "value": "~1.5 hrs",
+        "label": "saved per design",
+        "detail": "per design"
+      },
+      "cadence": {
+        "value": "5 designs a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "google",
+        "tickets",
+        "code",
+        "upload"
+      ],
+      "steps": [
+        "Reads your design doc, and your code if it's connected",
+        "Breaks the work into tasks with sizes and must-have flags",
+        "Maps which tasks block which and draws a flow diagram",
+        "Lists open questions and what's out of scope"
+      ],
+      "previewNote": "Sample output for a fictional design doc at Sample Co.",
+      "avatar": "assets/avatars/furry-7.webp",
+      "preview": "previews/turn-a-design-doc-into-engineering-tasks.html"
+    },
+    {
+      "id": "turn-a-bug-report-into-a-ready-ticket",
+      "title": "Turn a bug report into a ready ticket",
+      "type": "Agent",
+      "functions": [
+        "Engineering"
+      ],
+      "description": "Turns a bug report from chat, email, or a screenshot into a clear ticket draft for your issue tracker.",
+      "timeSaved": {
+        "value": "~15 min",
+        "label": "saved per bug",
+        "detail": "per bug"
+      },
+      "cadence": {
+        "value": "5 bugs a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "slack",
+        "google",
+        "tickets"
+      ],
+      "steps": [
+        "Reads the bug report from chat, email, a screenshot or a ticket",
+        "Writes the steps, what was expected and what happened",
+        "Sets the type, severity, priority and likely team",
+        "Gives you a ticket draft to file, and flags duplicates"
+      ],
+      "previewNote": "Sample output for a fictional bug report at Sample Co.",
+      "avatar": "assets/avatars/furry-8.webp",
+      "preview": "previews/turn-a-bug-report-into-a-ready-ticket.html"
+    },
+    {
+      "id": "check-a-service-is-ready-for-launch",
+      "title": "Check a service is ready for launch",
+      "type": "Agent",
+      "functions": [
+        "Engineering"
+      ],
+      "description": "Reviews a service before launch against reliability, monitoring, runbook, and recovery criteria, and lists the gaps with owners.",
+      "timeSaved": {
+        "value": "~2 hrs",
+        "label": "saved per review",
+        "detail": "per review"
+      },
+      "cadence": {
+        "value": "5 reviews a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "google",
+        "tickets",
+        "upload"
+      ],
+      "steps": [
+        "Reads the design doc, runbook and any launch checklist",
+        "Checks service targets, alerts, runbooks, rollback and recovery",
+        "Marks anything without evidence as not verified",
+        "Gives a verdict and an action list with owners and priority"
+      ],
+      "previewNote": "Sample output for a fictional launch review at Sample Co.",
+      "avatar": "assets/avatars/furry-9-CAZ.webp",
+      "preview": "previews/check-a-service-is-ready-for-launch.html"
+    },
+    {
+      "id": "run-updates-during-a-live-incident",
+      "title": "Run updates during a live incident",
+      "type": "Agent",
+      "functions": [
+        "Engineering"
+      ],
+      "description": "Captures the timeline during a live incident, drafts status updates, and tracks open actions and owners.",
+      "timeSaved": {
+        "value": "~1 hr",
+        "label": "saved per incident",
+        "detail": "per incident"
+      },
+      "cadence": {
+        "value": "5 incidents a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "slack",
+        "tickets",
+        "google"
+      ],
+      "steps": [
+        "Reads the incident channel as it happens",
+        "Keeps a timeline and marks anything not yet confirmed",
+        "Drafts each status update for you to approve before it posts",
+        "Tracks open actions, owners and when they're due"
+      ],
+      "previewNote": "Sample output for a fictional live incident at Sample Co.",
+      "avatar": "assets/avatars/head-3.webp",
+      "preview": "previews/run-updates-during-a-live-incident.html"
+    },
+    {
+      "id": "write-a-blameless-postmortem",
+      "title": "Write a blameless postmortem",
+      "type": "Agent",
+      "functions": [
+        "Engineering"
+      ],
+      "description": "Writes a blameless internal postmortem with the timeline, contributing factors, and action items.",
+      "timeSaved": {
+        "value": "~2 hrs",
+        "label": "saved per postmortem",
+        "detail": "per postmortem"
+      },
+      "cadence": {
+        "value": "5 postmortems a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "slack",
+        "tickets",
+        "google"
+      ],
+      "steps": [
+        "Reads the incident channel, ticket and engineering notes",
+        "Rebuilds the timeline, using roles instead of names",
+        "Writes what contributed, what went well and what didn't",
+        "Lists action items with owners and due dates, and flags any gaps"
+      ],
+      "previewNote": "Sample output for a fictional incident postmortem at Sample Co.",
+      "avatar": "assets/avatars/head-4.webp",
+      "preview": "previews/write-a-blameless-postmortem.html"
+    },
+    {
+      "id": "see-everything-waiting-on-your-review",
+      "title": "See everything waiting on your review",
+      "type": "App",
+      "functions": [
+        "Engineering"
+      ],
+      "description": "Lists everything waiting on your review across docs, email, and code, oldest first.",
+      "timeSaved": {
+        "value": "~1 hr",
+        "label": "saved a week",
+        "detail": "a week"
+      },
+      "cadence": {
+        "value": "Use it every day",
+        "detail": "all week"
+      },
+      "connectors": [
+        "google",
+        "code"
+      ],
+      "steps": [
+        "Finds docs shared with you for review and comments that mention you",
+        "Finds emails asking you to review something",
+        "Adds code reviews you're requested on, if your code tool is connected",
+        "Lists them oldest first, with who asked and a link"
+      ],
+      "previewNote": "Sample output for a fictional review queue at Sample Co.",
+      "avatar": "assets/avatars/head-5.webp",
+      "preview": "previews/see-everything-waiting-on-your-review.html"
+    },
+    {
+      "id": "draft-a-disaster-recovery-plan",
+      "title": "Draft a disaster recovery plan",
+      "type": "Agent",
+      "functions": [
+        "IT"
+      ],
+      "description": "Drafts a disaster recovery and business continuity plan with recovery targets, assets, and step-by-step recovery procedures.",
+      "timeSaved": {
+        "value": "~4 hrs",
+        "label": "saved per plan",
+        "detail": "per plan"
+      },
+      "cadence": {
+        "value": "5 plans a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "google",
+        "tickets",
+        "upload"
+      ],
+      "steps": [
+        "Reads your current plans, contracts and system list",
+        "Sets recovery targets for each system",
+        "Writes recovery steps, roles and who to call",
+        "Marks anything it can't confirm for the owner to fill in"
+      ],
+      "previewNote": "Sample output for a fictional disaster recovery plan at Sample Co.",
+      "avatar": "assets/avatars/head-6.webp",
+      "preview": "previews/draft-a-disaster-recovery-plan.html"
+    },
+    {
+      "id": "sort-the-it-helpdesk-queue-by-urgency",
+      "title": "Sort the IT helpdesk queue by urgency",
+      "type": "Agent",
+      "functions": [
+        "IT"
+      ],
+      "description": "Sorts open IT tickets by urgency and gives a short standup summary of what to work on first.",
+      "timeSaved": {
+        "value": "~20 min",
+        "label": "saved per sort",
+        "detail": "per sort"
+      },
+      "cadence": {
+        "value": "5 queue checks a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "tickets",
+        "slack"
+      ],
+      "steps": [
+        "Reads open tickets from your IT help desk",
+        "Skips tickets waiting on the requester",
+        "Sorts them into urgent, important and can wait",
+        "Shares a short standup summary in chat, with where to start"
+      ],
+      "previewNote": "Sample output for a fictional IT helpdesk queue at Sample Co.",
+      "avatar": "assets/avatars/head-7.webp",
+      "preview": "previews/sort-the-it-helpdesk-queue-by-urgency.html"
+    },
+    {
+      "id": "announce-an-it-change-to-employees",
+      "title": "Announce an IT change to employees",
+      "type": "Agent",
+      "functions": [
+        "IT"
+      ],
+      "description": "Drafts internal announcements for IT changes, like maintenance windows and migrations, for the right audience.",
+      "timeSaved": {
+        "value": "~30 min",
+        "label": "saved per change",
+        "detail": "per change"
+      },
+      "cadence": {
+        "value": "5 changes a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "google",
+        "slack",
+        "tickets"
+      ],
+      "steps": [
+        "Reads the change details from your email, chat or change ticket",
+        "Works out who's affected and what they need to do",
+        "Writes the notice for each audience, labeled planned or emergency",
+        "Gives you drafts to approve. Nothing is sent without you"
+      ],
+      "previewNote": "Sample output for a fictional IT change announcement at Sample Co.",
+      "avatar": "assets/avatars/human-1.webp",
+      "preview": "previews/announce-an-it-change-to-employees.html"
+    },
+    {
+      "id": "threat-model-a-system-design",
+      "title": "Threat-model a system design",
+      "type": "Agent",
+      "functions": [
+        "IT"
+      ],
+      "description": "Reviews a system design for security threats and lists the highest-impact ones with concrete fixes.",
+      "timeSaved": {
+        "value": "~2 hrs",
+        "label": "saved per design",
+        "detail": "per design"
+      },
+      "cadence": {
+        "value": "5 designs a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "google",
+        "upload",
+        "web"
+      ],
+      "steps": [
+        "Reads the design doc, diagrams or API spec",
+        "Maps who uses it, what data it holds and where it crosses boundaries",
+        "Lists threats ranked by likelihood and impact",
+        "Gives a concrete fix, owner and timing for each high-risk threat"
+      ],
+      "previewNote": "Sample output for a fictional threat model at Sample Co.",
+      "avatar": "assets/avatars/human-4-CP4CUw.webp",
+      "preview": "previews/threat-model-a-system-design.html"
+    },
+    {
+      "id": "check-a-software-vendor-s-risk",
+      "title": "Check a software vendor's risk",
+      "type": "App",
+      "functions": [
+        "IT"
+      ],
+      "description": "Look up any software vendor when you need to and get a one-page, sourced risk view: breaches, certifications, outages, and data location.",
+      "timeSaved": {
+        "value": "~1 hr",
+        "label": "saved per vendor",
+        "detail": "per vendor"
+      },
+      "cadence": {
+        "value": "Use it every day",
+        "detail": "all week"
+      },
+      "connectors": [
+        "web"
+      ],
+      "steps": [
+        "You type the vendor's name and what data you'd share",
+        "Searches the web for certifications, breaches and outages",
+        "Finds where data is stored and who else processes it",
+        "Shows a sourced one-page view and questions to ask the vendor"
+      ],
+      "previewNote": "Sample output for a fictional vendor check at Sample Co.",
+      "avatar": "assets/avatars/human-5.webp",
+      "preview": "previews/check-a-software-vendor-s-risk.html"
+    },
+    {
+      "id": "get-daily-security-alerts-for-your-vendors",
+      "title": "Get daily security alerts for your vendors",
+      "type": "Workflow",
+      "functions": [
+        "IT"
+      ],
+      "description": "Get an email every weekday morning with security advisories, outages, and end-of-life notices for the vendors you already use, ranked by severity.",
+      "timeSaved": {
+        "value": "~2 hrs",
+        "label": "saved a week",
+        "detail": "a week"
+      },
+      "cadence": {
+        "value": "Runs every workday",
+        "detail": "all week"
+      },
+      "connectors": [
+        "web",
+        "google"
+      ],
+      "steps": [
+        "Checks advisories, status pages and news for the vendors you list",
+        "Looks back one day, or three on Mondays",
+        "Ranks what it finds by severity",
+        "Emails you the digest, with a source link for each item"
+      ],
+      "previewNote": "Sample output for a fictional vendor alert email at Sample Co.",
+      "avatar": "assets/avatars/legends-1.webp",
+      "preview": "previews/get-daily-security-alerts-for-your-vendors.html"
+    },
+    {
+      "id": "review-a-contract-against-your-playbook",
+      "title": "Review a contract against your playbook",
+      "type": "Agent",
+      "functions": [
+        "Legal"
+      ],
+      "description": "Reviews a contract against your playbook and returns a Must fix / Should consider report before negotiation.",
+      "timeSaved": {
+        "value": "~1.5 hrs",
+        "label": "saved per contract",
+        "detail": "per contract"
+      },
+      "cadence": {
+        "value": "5 contracts a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "upload",
+        "google"
+      ],
+      "steps": [
+        "Reads the contract and your playbook",
+        "Checks every clause against your standard and fallback positions",
+        "Sorts issues into Must fix and Should consider",
+        "Suggests new wording and gives an overall verdict"
+      ],
+      "previewNote": "Sample output for a fictional NDA review at Sample Co.",
+      "avatar": "assets/avatars/legends-6.webp",
+      "preview": "previews/review-a-contract-against-your-playbook.html"
+    },
+    {
+      "id": "draft-an-audit-ready-compliance-document",
+      "title": "Draft an audit-ready compliance document",
+      "type": "Agent",
+      "functions": [
+        "Legal"
+      ],
+      "description": "Drafts formal compliance documents, like policies, recovery plans, and security questionnaire answers, with numbered sections.",
+      "timeSaved": {
+        "value": "~3 hrs",
+        "label": "saved per document",
+        "detail": "per document"
+      },
+      "cadence": {
+        "value": "5 documents a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "google",
+        "upload"
+      ],
+      "steps": [
+        "Reads your policies, past versions and evidence",
+        "Drafts the document with numbered sections and tables",
+        "Cites the source for every answer or statement",
+        "Flags anything your sources can't support for review"
+      ],
+      "previewNote": "Sample output for a fictional security questionnaire at Sample Co.",
+      "avatar": "assets/avatars/legends-7-CcasDq.webp",
+      "preview": "previews/draft-an-audit-ready-compliance-document.html"
+    },
+    {
+      "id": "audit-your-contracts-for-gaps-and-renewals",
+      "title": "Audit your contracts for gaps and renewals",
+      "type": "Agent",
+      "functions": [
+        "Legal"
+      ],
+      "description": "Checks your signed contracts for renewal gaps, expiring terms, missing fields, and missing signatures.",
+      "timeSaved": {
+        "value": "~3 hrs",
+        "label": "saved per audit",
+        "detail": "per audit"
+      },
+      "cadence": {
+        "value": "5 audits a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "google",
+        "crm",
+        "upload"
+      ],
+      "steps": [
+        "Reads your contracts register or CRM export",
+        "Checks each contract against your rules",
+        "Finds missed notice dates, missing fields and missing signatures",
+        "Gives you a short exception list to work through"
+      ],
+      "previewNote": "Sample output for a fictional contract audit at Sample Co.",
+      "avatar": "assets/avatars/legends-8.webp",
+      "preview": "previews/audit-your-contracts-for-gaps-and-renewals.html"
+    },
+    {
+      "id": "check-for-new-regulations-and-lawsuits",
+      "title": "Check for new regulations and lawsuits",
+      "type": "Agent",
+      "functions": [
+        "Legal"
+      ],
+      "description": "Ask about a topic when you need it, and get the regulatory changes, enforcement actions, and lawsuits that matter, ranked by impact. You can ask follow-up questions.",
+      "timeSaved": {
+        "value": "~45 min",
+        "label": "saved per question",
+        "detail": "per question"
+      },
+      "cadence": {
+        "value": "5 questions a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "web"
+      ],
+      "steps": [
+        "You ask about a topic, like new privacy rules in the EU",
+        "Searches regulators, courts and legal news",
+        "Ranks what it finds by impact, with the primary source",
+        "Answers follow-up questions in the same chat"
+      ],
+      "previewNote": "Sample output for a fictional legal question at Sample Co.",
+      "avatar": "assets/avatars/legends-9.webp",
+      "preview": "previews/check-for-new-regulations-and-lawsuits.html"
+    },
+    {
+      "id": "see-every-contract-deadline-soonest-first",
+      "title": "See every contract deadline, soonest first",
+      "type": "App",
+      "functions": [
+        "Legal"
+      ],
+      "description": "Reads your contracts register and lists every renewal and notice deadline, soonest first.",
+      "timeSaved": {
+        "value": "~1 hr",
+        "label": "saved a week",
+        "detail": "a week"
+      },
+      "cadence": {
+        "value": "Use it every day",
+        "detail": "all week"
+      },
+      "connectors": [
+        "google",
+        "sheet",
+        "crm"
+      ],
+      "steps": [
+        "Reads your contracts register, one row per contract",
+        "Works out each notice deadline from the end date and notice period",
+        "Sorts by deadline and flags the ones coming up or already missed",
+        "Lists rows with missing details. It never changes your sheet"
+      ],
+      "previewNote": "Sample output for a fictional contracts register at Sample Co.",
+      "avatar": "assets/avatars/animal-5.webp",
+      "preview": "previews/see-every-contract-deadline-soonest-first.html"
+    },
+    {
+      "id": "get-new-regulations-and-lawsuits-weekly",
+      "title": "Get new regulations and lawsuits weekly",
+      "type": "Workflow",
+      "functions": [
+        "Legal"
+      ],
+      "description": "Get an email every Monday with new regulatory changes, enforcement actions, and lawsuits in your areas.",
+      "timeSaved": {
+        "value": "~2 hrs",
+        "label": "saved a week",
+        "detail": "a week"
+      },
+      "cadence": {
+        "value": "Runs every Monday",
+        "detail": "every week"
+      },
+      "connectors": [
+        "web",
+        "google"
+      ],
+      "steps": [
+        "Searches regulators, courts and legal news for your areas",
+        "Looks back over the past 7 days",
+        "Ranks what it finds by impact, with the primary source",
+        "Emails you the digest every Monday morning"
+      ],
+      "previewNote": "Sample output for a fictional weekly legal email at Sample Co.",
+      "avatar": "assets/avatars/furry-5.webp",
+      "preview": "previews/get-new-regulations-and-lawsuits-weekly.html"
+    },
+    {
+      "id": "calculate-revenue-accruals-for-close",
+      "title": "Calculate revenue accruals for close",
+      "type": "Agent",
+      "functions": [
+        "Finance"
+      ],
+      "description": "Turns sales transaction files into audit-ready revenue accrual calculations and a journal entry list for the close team.",
+      "timeSaved": {
+        "value": "~3 hrs",
+        "label": "saved per close",
+        "detail": "per close"
+      },
+      "cadence": {
+        "value": "5 accrual runs a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "upload",
+        "sheet",
+        "docs"
+      ],
+      "steps": [
+        "Reads your sales transaction files: customer, SKU, source document and amount",
+        "Asks which accounts to map each revenue type to, instead of guessing",
+        "Calculates the accruals and builds a journal entry list for posting",
+        "Exports the calculation, line detail and entry list as files you can download"
+      ],
+      "previewNote": "Sample output for a fictional November close at Sample Co.",
+      "avatar": "assets/avatars/furry-6.webp",
+      "preview": "previews/calculate-revenue-accruals-for-close.html"
+    },
+    {
+      "id": "review-a-journal-entry-before-approval",
+      "title": "Review a journal entry before approval",
+      "type": "Agent",
+      "functions": [
+        "Finance"
+      ],
+      "description": "Checks a manual journal entry for balance, correct accounts, and enough support, and returns a review report.",
+      "timeSaved": {
+        "value": "~20 min",
+        "label": "saved per entry",
+        "detail": "per entry"
+      },
+      "cadence": {
+        "value": "5 entries a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "upload",
+        "sheet",
+        "docs"
+      ],
+      "steps": [
+        "Reads the journal entry and its supporting files",
+        "Checks that debits equal credits and every line has an account and department",
+        "Compares the support to each line and flags anything missing",
+        "Returns a review report with what to fix before approval"
+      ],
+      "previewNote": "Sample output for a fictional April accrual entry at Sample Co.",
+      "avatar": "assets/avatars/furry-7.webp",
+      "preview": "previews/review-a-journal-entry-before-approval.html"
+    },
+    {
+      "id": "reconcile-revenue-for-the-rpo-report",
+      "title": "Reconcile revenue for the RPO report",
+      "type": "Agent",
+      "functions": [
+        "Finance"
+      ],
+      "description": "Builds the remaining performance obligation (RPO) report from your revenue files and exports a reconciliation workbook.",
+      "timeSaved": {
+        "value": "~3 hrs",
+        "label": "saved per report",
+        "detail": "per report"
+      },
+      "cadence": {
+        "value": "5 reports a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "upload",
+        "sheet"
+      ],
+      "steps": [
+        "Reads your forecast, arrangements, plan details and offering mapping files",
+        "Matches every element across files by SKU and arrangement",
+        "Flags rejected or pending arrangements and unmapped SKUs",
+        "Exports a multi-tab reconciliation workbook for the RPO report"
+      ],
+      "previewNote": "Sample output for a fictional quarter-end RPO report at Sample Co.",
+      "avatar": "assets/avatars/furry-8.webp",
+      "preview": "previews/reconcile-revenue-for-the-rpo-report.html"
+    },
+    {
+      "id": "check-pricing-against-asc-606",
+      "title": "Check pricing against ASC 606",
+      "type": "Agent",
+      "functions": [
+        "Finance"
+      ],
+      "description": "Analyzes standalone selling price tiers in your pricing data and writes an audit-ready ASC 606 compliance report.",
+      "timeSaved": {
+        "value": "~3 hrs",
+        "label": "saved per analysis",
+        "detail": "per analysis"
+      },
+      "cadence": {
+        "value": "5 analyses a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "upload",
+        "sheet",
+        "docs"
+      ],
+      "steps": [
+        "Reads your sales transactions and your standalone selling price methodology memo",
+        "Groups deals into price tiers and tests each against your band",
+        "Flags discounts outside the band and possible material rights",
+        "Writes a compliance report with charts you can share with audit"
+      ],
+      "previewNote": "Sample output for a fictional pricing review at Sample Co.",
+      "avatar": "assets/avatars/furry-9-CAZ.webp",
+      "preview": "previews/check-pricing-against-asc-606.html"
+    },
+    {
+      "id": "find-dormant-skus-to-retire",
+      "title": "Find dormant SKUs to retire",
+      "type": "Agent",
+      "functions": [
+        "Finance"
+      ],
+      "description": "Sorts SKUs by sales activity, lists the ones to retire, and exports a workbook with charts.",
+      "timeSaved": {
+        "value": "~2 hrs",
+        "label": "saved per review",
+        "detail": "per review"
+      },
+      "cadence": {
+        "value": "5 reviews a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "upload",
+        "sheet"
+      ],
+      "steps": [
+        "Reads your sales order export for the last two fiscal years",
+        "Sorts every SKU into active, declining, dormant or new",
+        "Lists the dormant ones to retire, oldest last sale first",
+        "Exports a workbook with pivots and charts"
+      ],
+      "previewNote": "Sample output for a fictional product catalog at Sample Co.",
+      "avatar": "assets/avatars/head-3.webp",
+      "preview": "previews/find-dormant-skus-to-retire.html"
+    },
+    {
+      "id": "explain-budget-vs-actual-variances",
+      "title": "Explain budget vs actual variances",
+      "type": "App",
+      "functions": [
+        "Finance"
+      ],
+      "description": "Turns your budget vs actual sheet into a variance table, the biggest movers, and ready-to-paste commentary.",
+      "timeSaved": {
+        "value": "~1.5 hrs",
+        "label": "saved a month",
+        "detail": "a month"
+      },
+      "cadence": {
+        "value": "Use it every day",
+        "detail": "all week"
+      },
+      "connectors": [
+        "google",
+        "sheet"
+      ],
+      "steps": [
+        "Reads your budget vs actual sheet and confirms which columns are which",
+        "Works out the variance for each line, in dollars and percent",
+        "Flags every line more than 10% off budget and charts the top movers",
+        "Writes commentary for each flagged line and a summary to paste"
+      ],
+      "previewNote": "Sample output for a fictional October budget at Sample Co.",
+      "avatar": "assets/avatars/head-4.webp",
+      "preview": "previews/explain-budget-vs-actual-variances.html"
+    },
+    {
+      "id": "log-invoices-from-your-inbox-to-a-sheet",
+      "title": "Log invoices from your inbox to a sheet",
+      "type": "Workflow",
+      "functions": [
+        "Finance"
+      ],
+      "description": "Reads new invoices and receipts in your inbox and logs the vendor, amount, and due date to a tracking sheet.",
+      "timeSaved": {
+        "value": "~1 hr",
+        "label": "saved a week",
+        "detail": "a week"
+      },
+      "cadence": {
+        "value": "Runs twice a workday",
+        "detail": "all week"
+      },
+      "connectors": [
+        "google",
+        "sheet",
+        "mail"
+      ],
+      "steps": [
+        "Finds new emails with invoices or receipts attached",
+        "Reads each one and pulls the vendor, number, dates, amount and tax",
+        "Adds a row per invoice to your tracking sheet",
+        "Marks anything it isn't sure about as \"check\" and never guesses a number"
+      ],
+      "previewNote": "Sample output for a fictional accounts payable inbox at Sample Co.",
+      "avatar": "assets/avatars/head-5.webp",
+      "preview": "previews/log-invoices-from-your-inbox-to-a-sheet.html"
+    },
+    {
+      "id": "answer-messaging-questions-from-your-docs",
+      "title": "Answer messaging questions from your docs",
+      "type": "Agent",
+      "functions": [
+        "Marketing"
+      ],
+      "description": "Answers positioning, messaging, and competitive questions using only your approved product marketing documents.",
+      "timeSaved": {
+        "value": "~15 min",
+        "label": "saved per question",
+        "detail": "per question"
+      },
+      "cadence": {
+        "value": "5 questions a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "google",
+        "slack",
+        "docs"
+      ],
+      "steps": [
+        "Takes a question, like \"how do we position against a rival?\"",
+        "Searches your approved battlecards, message house and launch notes",
+        "Answers in your brand voice, citing the doc it used",
+        "Says so when the docs don't cover it, instead of guessing"
+      ],
+      "previewNote": "Sample output for a fictional sales question at Sample Co.",
+      "avatar": "assets/avatars/head-6.webp",
+      "preview": "previews/answer-messaging-questions-from-your-docs.html"
+    },
+    {
+      "id": "turn-a-launch-brief-into-marketing-content",
+      "title": "Turn a launch brief into marketing content",
+      "type": "Agent",
+      "functions": [
+        "Marketing"
+      ],
+      "description": "Turns a launch brief or feature doc into a launch blog, landing page copy, social posts, or a one-pager.",
+      "timeSaved": {
+        "value": "~3 hrs",
+        "label": "saved per launch",
+        "detail": "per launch"
+      },
+      "cadence": {
+        "value": "5 launch drafts a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "google",
+        "upload",
+        "docs"
+      ],
+      "steps": [
+        "Reads your launch brief, PRD or feature doc",
+        "Pulls out the audience, benefits, proof points and launch date",
+        "Writes the pieces you ask for: blog, landing page, social or one-pager",
+        "Notes any claim that needs a source before it goes out"
+      ],
+      "previewNote": "Sample output for a fictional feature launch at Sample Co.",
+      "avatar": "assets/avatars/head-7.webp",
+      "preview": "previews/turn-a-launch-brief-into-marketing-content.html"
+    },
+    {
+      "id": "write-a-customer-case-study",
+      "title": "Write a customer case study",
+      "type": "Agent",
+      "functions": [
+        "Marketing"
+      ],
+      "description": "Turns customer notes and results into an executive case study with measurable business impact.",
+      "timeSaved": {
+        "value": "~3 hrs",
+        "label": "saved per case study",
+        "detail": "per case study"
+      },
+      "cadence": {
+        "value": "5 case studies a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "google",
+        "upload",
+        "web"
+      ],
+      "steps": [
+        "Reads your interview notes, results and before-and-after numbers",
+        "Asks for anything missing, like the customer's industry or a key metric",
+        "Writes the case study around the business change, not the features",
+        "Suggests a headline, pull quote and results box"
+      ],
+      "previewNote": "Sample output for a fictional customer at Sample Co.",
+      "avatar": "assets/avatars/human-1.webp",
+      "preview": "previews/write-a-customer-case-study.html"
+    },
+    {
+      "id": "turn-a-campaign-brief-into-a-branded-deck",
+      "title": "Turn a campaign brief into a branded deck",
+      "type": "Agent",
+      "functions": [
+        "Marketing"
+      ],
+      "description": "Turns a campaign brief into an on-brand slide deck covering the goal, audience, messages, timeline, and call to action.",
+      "timeSaved": {
+        "value": "~2 hrs",
+        "label": "saved per deck",
+        "detail": "per deck"
+      },
+      "cadence": {
+        "value": "5 decks a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "google",
+        "upload",
+        "docs"
+      ],
+      "steps": [
+        "Reads your campaign brief",
+        "Pulls out the goal, audience, key messages, timeline and call to action",
+        "Lays it out on your brand template and colors",
+        "Shares the deck and lists anything the brief left out"
+      ],
+      "previewNote": "Sample output for a fictional campaign at Sample Co.",
+      "avatar": "assets/avatars/human-4-CP4CUw.webp",
+      "preview": "previews/turn-a-campaign-brief-into-a-branded-deck.html"
+    },
+    {
+      "id": "write-a-marketing-email-on-brand",
+      "title": "Write a marketing email on brand",
+      "type": "Agent",
+      "functions": [
+        "Marketing"
+      ],
+      "description": "Writes on-brand marketing emails with subject line options, an angle for the reader, and one clear call to action.",
+      "timeSaved": {
+        "value": "~45 min",
+        "label": "saved per email",
+        "detail": "per email"
+      },
+      "cadence": {
+        "value": "5 emails a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "google",
+        "hubspot",
+        "docs"
+      ],
+      "steps": [
+        "Asks who it's for and what you want them to do",
+        "Picks an angle that fits that reader",
+        "Writes the email in your brand voice, with three subject lines",
+        "Keeps one call to action and the length tight"
+      ],
+      "previewNote": "Sample output for a fictional webinar invite at Sample Co.",
+      "avatar": "assets/avatars/human-5.webp",
+      "preview": "previews/write-a-marketing-email-on-brand.html"
+    },
+    {
+      "id": "check-copy-against-your-brand-voice",
+      "title": "Check copy against your brand voice",
+      "type": "App",
+      "functions": [
+        "Marketing"
+      ],
+      "description": "Scores any copy against your brand guidelines, flags the lines that break them, and suggests a rewrite.",
+      "timeSaved": {
+        "value": "~20 min",
+        "label": "saved per piece",
+        "detail": "per piece"
+      },
+      "cadence": {
+        "value": "Use it every day",
+        "detail": "all week"
+      },
+      "connectors": [
+        "google",
+        "docs"
+      ],
+      "steps": [
+        "Reads your brand guidelines and turns them into a checklist",
+        "Reads the copy you want to check and picks the channel",
+        "Scores each rule pass, needs work or fail, quoting the line",
+        "Writes one rewrite for the channel with the changes marked"
+      ],
+      "previewNote": "Sample output for a fictional landing page draft at Sample Co.",
+      "avatar": "assets/avatars/legends-1.webp",
+      "preview": "previews/check-copy-against-your-brand-voice.html"
+    },
+    {
+      "id": "get-competitor-news-every-monday",
+      "title": "Get competitor news every Monday",
+      "type": "Workflow",
+      "functions": [
+        "Marketing"
+      ],
+      "description": "Emails a ranked, sourced digest of competitor launches, pricing, funding, and leadership moves.",
+      "timeSaved": {
+        "value": "~2 hrs",
+        "label": "saved a week",
+        "detail": "a week"
+      },
+      "cadence": {
+        "value": "Runs every Monday",
+        "detail": "every week"
+      },
+      "connectors": [
+        "web",
+        "google"
+      ],
+      "steps": [
+        "Searches the web for news on each competitor from the past 7 days",
+        "Removes duplicates and keeps original sources",
+        "Ranks each item High, Medium or Watch with one line on why it matters",
+        "Emails you one digest every Monday"
+      ],
+      "previewNote": "Sample output for fictional competitors of Sample Co.",
+      "avatar": "assets/avatars/legends-6.webp",
+      "preview": "previews/get-competitor-news-every-monday.html"
+    },
+    {
+      "id": "spot-hiring-chances-at-competitors",
+      "title": "Spot hiring chances at competitors",
+      "type": "Agent",
+      "functions": [
+        "People and HR"
+      ],
+      "description": "Checks competitors for layoffs, leadership exits, and other signals that open up hiring chances.",
+      "timeSaved": {
+        "value": "~1 hr",
+        "label": "saved per check",
+        "detail": "per check"
+      },
+      "cadence": {
+        "value": "5 checks a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "web",
+        "slack"
+      ],
+      "steps": [
+        "Asks which role family or competitors to look at",
+        "Searches public news for layoffs, exits, pivots, mergers and funding",
+        "Ranks each signal by how likely it frees up people you want",
+        "Lists companies and signals with sources, never named individuals"
+      ],
+      "previewNote": "Sample output for fictional competitors of Sample Co.",
+      "avatar": "assets/avatars/legends-7-CcasDq.webp",
+      "preview": "previews/spot-hiring-chances-at-competitors.html"
+    },
+    {
+      "id": "write-a-job-description",
+      "title": "Write a job description",
+      "type": "Agent",
+      "functions": [
+        "People and HR"
+      ],
+      "description": "Writes a ready-to-post job description, based on your existing ones when you have them.",
+      "timeSaved": {
+        "value": "~45 min",
+        "label": "saved per role",
+        "detail": "per role"
+      },
+      "cadence": {
+        "value": "5 roles a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "google",
+        "docs",
+        "web"
+      ],
+      "steps": [
+        "Asks for the role title, level and team",
+        "Looks for an existing job description in your drive first",
+        "Writes the role summary, what you'll do, must-haves and nice-to-haves",
+        "Gives you text ready to paste into your job board"
+      ],
+      "previewNote": "Sample output for a fictional role at Sample Co.",
+      "avatar": "assets/avatars/legends-8.webp",
+      "preview": "previews/write-a-job-description.html"
+    },
+    {
+      "id": "rank-candidate-profiles-for-a-role",
+      "title": "Rank candidate profiles for a role",
+      "type": "Agent",
+      "functions": [
+        "People and HR"
+      ],
+      "description": "Scores candidate profiles against a role's must-haves, ranks them, and flags what to probe in interviews.",
+      "timeSaved": {
+        "value": "~10 min",
+        "label": "saved per candidate",
+        "detail": "per candidate"
+      },
+      "cadence": {
+        "value": "5 candidates a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "upload",
+        "google",
+        "sheet"
+      ],
+      "steps": [
+        "Reads the job description and lists its must-haves",
+        "Reads each CV or profile you attach",
+        "Scores each candidate on evidence, and marks what's unclear",
+        "Ranks the pool and suggests what to probe in interviews"
+      ],
+      "previewNote": "Sample output for a fictional candidate pool at Sample Co.",
+      "avatar": "assets/avatars/legends-9.webp",
+      "preview": "previews/rank-candidate-profiles-for-a-role.html"
+    },
+    {
+      "id": "coach-an-interviewer-from-a-transcript",
+      "title": "Coach an interviewer from a transcript",
+      "type": "Agent",
+      "functions": [
+        "People and HR"
+      ],
+      "description": "Reads an interview transcript and gives the interviewer short, practical feedback. It coaches the interviewer and never rates the candidate.",
+      "timeSaved": {
+        "value": "~30 min",
+        "label": "saved per interview",
+        "detail": "per interview"
+      },
+      "cadence": {
+        "value": "5 interviews a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "upload",
+        "calls",
+        "docs"
+      ],
+      "steps": [
+        "Reads the interview transcript",
+        "Looks at your questions, follow-ups and how you built rapport",
+        "Picks out what worked and what to change, with quotes",
+        "Suggests better wording for next time, and never scores the candidate"
+      ],
+      "previewNote": "Sample output for a fictional interview at Sample Co.",
+      "avatar": "assets/avatars/animal-5.webp",
+      "preview": "previews/coach-an-interviewer-from-a-transcript.html"
+    },
+    {
+      "id": "recommend-courses-for-your-next-skill",
+      "title": "Recommend courses for your next skill",
+      "type": "Agent",
+      "functions": [
+        "People and HR"
+      ],
+      "description": "Recommends courses and learning paths from your company's learning platform, with your own courses first.",
+      "timeSaved": {
+        "value": "~30 min",
+        "label": "saved per search",
+        "detail": "per search"
+      },
+      "cadence": {
+        "value": "5 searches a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "web",
+        "slack"
+      ],
+      "steps": [
+        "Asks your role, the skill you want and the time you have",
+        "Loads every learning path in your company's learning platform",
+        "Puts courses your company built first, then the best of the rest",
+        "Recommends a short plan with time for each course"
+      ],
+      "previewNote": "Sample output for a fictional employee at Sample Co.",
+      "avatar": "assets/avatars/furry-5.webp",
+      "preview": "previews/recommend-courses-for-your-next-skill.html"
+    },
+    {
+      "id": "build-an-interview-guide-for-a-role",
+      "title": "Build an interview guide for a role",
+      "type": "Agent",
+      "functions": [
+        "People and HR"
+      ],
+      "description": "Ask for one role and get an interview guide with questions, follow-up probes, a scoring rubric, and red flags. Good for designing a new interview loop.",
+      "timeSaved": {
+        "value": "~1 hr",
+        "label": "saved per guide",
+        "detail": "per guide"
+      },
+      "cadence": {
+        "value": "5 guides a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "google",
+        "docs",
+        "slack"
+      ],
+      "steps": [
+        "Reads the role's job description and hiring plan",
+        "Checks what earlier rounds already covered",
+        "Writes questions, probes and a 1 to 4 scoring rubric for your slot",
+        "Saves the guide to your drive and shares it with you in chat"
+      ],
+      "previewNote": "Sample output for a fictional role at Sample Co.",
+      "avatar": "assets/avatars/furry-6.webp",
+      "preview": "previews/build-an-interview-guide-for-a-role.html"
+    },
+    {
+      "id": "see-your-candidate-shortlist",
+      "title": "See your candidate shortlist",
+      "type": "App",
+      "functions": [
+        "People and HR"
+      ],
+      "description": "Ranks your candidate list against a job description, with evidence for each must-have and what to probe.",
+      "timeSaved": {
+        "value": "~2 hrs",
+        "label": "saved a week",
+        "detail": "a week"
+      },
+      "cadence": {
+        "value": "Use it every day",
+        "detail": "all week"
+      },
+      "connectors": [
+        "google",
+        "sheet",
+        "docs"
+      ],
+      "steps": [
+        "Reads the job description and lists its must-haves",
+        "Reads your candidate sheet, one row per candidate",
+        "Checks each must-have against the CV, quoting the line that proves it",
+        "Ranks the list and adds two questions to probe for each candidate"
+      ],
+      "previewNote": "Sample output for a fictional candidate list at Sample Co.",
+      "avatar": "assets/avatars/furry-7.webp",
+      "preview": "previews/see-your-candidate-shortlist.html"
+    },
+    {
+      "id": "get-a-guide-before-every-interview",
+      "title": "Get a guide before every interview",
+      "type": "Workflow",
+      "functions": [
+        "People and HR"
+      ],
+      "description": "Before each interview on your calendar, adds an interviewer-ready guide for that candidate and role.",
+      "timeSaved": {
+        "value": "~2 hrs",
+        "label": "saved a week",
+        "detail": "a week"
+      },
+      "cadence": {
+        "value": "Runs every workday",
+        "detail": "all week"
+      },
+      "connectors": [
+        "google",
+        "calendar",
+        "docs"
+      ],
+      "steps": [
+        "Finds interviews on your calendar in the next two workdays",
+        "Reads the job description and the candidate's profile",
+        "Writes questions, probes, a scoring rubric and red flags",
+        "Adds a 10-minute prep event with the guide, just for you"
+      ],
+      "previewNote": "Sample output for a fictional interview at Sample Co.",
+      "avatar": "assets/avatars/furry-8.webp",
+      "preview": "previews/get-a-guide-before-every-interview.html"
+    },
+    {
+      "id": "write-release-notes-and-announcements",
+      "title": "Write release notes and announcements",
+      "type": "Agent",
+      "functions": [
+        "Product"
+      ],
+      "description": "Writes customer-facing release notes, announcements, and in-app messages, labeled GA, Early Access, or Beta.",
+      "timeSaved": {
+        "value": "~1 hr",
+        "label": "saved per release",
+        "detail": "per release"
+      },
+      "cadence": {
+        "value": "5 announcements a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "google",
+        "upload",
+        "docs"
+      ],
+      "steps": [
+        "Reads your changelog, release notes or ticket list",
+        "Labels each feature GA, Early Access or Beta",
+        "Writes release notes, an announcement and in-app messages",
+        "Calls out changes admins must act on"
+      ],
+      "previewNote": "Sample output for a fictional release at Sample Co.",
+      "avatar": "assets/avatars/furry-9-CAZ.webp",
+      "preview": "previews/write-release-notes-and-announcements.html"
+    },
+    {
+      "id": "research-a-product-decision-before-you-build",
+      "title": "Research a product decision before you build",
+      "type": "Agent",
+      "functions": [
+        "Product"
+      ],
+      "description": "Answers a question like \"should we build X?\" with a cited 1–2 page brief that combines your interview notes, feedback, and specs with competitor and market sources.",
+      "timeSaved": {
+        "value": "~3 hrs",
+        "label": "saved per decision",
+        "detail": "per decision"
+      },
+      "cadence": {
+        "value": "5 decisions a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "google",
+        "web",
+        "docs"
+      ],
+      "steps": [
+        "Takes your question, like \"should we build Teams delivery now?\"",
+        "Reads your interview notes, feedback and PRDs",
+        "Searches competitor sites and public sources",
+        "Writes a short brief with a recommendation and every source cited"
+      ],
+      "previewNote": "Sample output for a fictional product question at Sample Co.",
+      "avatar": "assets/avatars/head-3.webp",
+      "preview": "previews/research-a-product-decision-before-you-build.html"
+    },
+    {
+      "id": "find-what-s-missing-in-your-docs",
+      "title": "Find what's missing in your docs",
+      "type": "Agent",
+      "functions": [
+        "Product"
+      ],
+      "description": "Compares your product docs with what users search for and with what shipped, from closed tickets or release notes, and writes a prioritized plan to fix the gaps.",
+      "timeSaved": {
+        "value": "~3 hrs",
+        "label": "saved per review",
+        "detail": "per review"
+      },
+      "cadence": {
+        "value": "5 reviews a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "web",
+        "tickets",
+        "docs"
+      ],
+      "steps": [
+        "Reads the docs section you name",
+        "Compares it with what users search for and ask support",
+        "Checks it against what shipped, from closed tickets or release notes",
+        "Writes a prioritized plan of what to add or fix, and why"
+      ],
+      "previewNote": "Sample output for fictional product docs at Sample Co.",
+      "avatar": "assets/avatars/head-4.webp",
+      "preview": "previews/find-what-s-missing-in-your-docs.html"
+    },
+    {
+      "id": "find-the-top-themes-in-customer-feedback",
+      "title": "Find the top themes in customer feedback",
+      "type": "App",
+      "functions": [
+        "Product"
+      ],
+      "description": "Groups the customer feedback in one sheet into ranked themes, with quotes linked back to the source.",
+      "timeSaved": {
+        "value": "~2 hrs",
+        "label": "saved per review",
+        "detail": "per review"
+      },
+      "cadence": {
+        "value": "Use it every day",
+        "detail": "all week"
+      },
+      "connectors": [
+        "google",
+        "sheet"
+      ],
+      "steps": [
+        "Reads your feedback sheet, one row per comment",
+        "Groups the comments into themes",
+        "Ranks themes by how many different customers raised them",
+        "Shows exact quotes for each, linked to the row"
+      ],
+      "previewNote": "Sample output for fictional customer feedback at Sample Co.",
+      "avatar": "assets/avatars/head-5.webp",
+      "preview": "previews/find-the-top-themes-in-customer-feedback.html"
+    },
+    {
+      "id": "prep-account-briefings-for-execs",
+      "title": "Prep account briefings for execs",
+      "type": "Agent",
+      "functions": [
+        "Sales"
+      ],
+      "description": "Builds a briefing on one or more accounts for sales and executive sponsors, with news, account health, and next steps.",
+      "timeSaved": {
+        "value": "~1 hr",
+        "label": "saved per account",
+        "detail": "per account"
+      },
+      "cadence": {
+        "value": "5 briefings a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "salesforce",
+        "google",
+        "slack",
+        "web"
+      ],
+      "steps": [
+        "Reads the account's deal, renewal date and owner from your CRM",
+        "Checks recent email and chat about the account",
+        "Looks up company news on the web",
+        "Writes a one-page briefing with health, risks and next steps"
+      ],
+      "previewNote": "Sample output for a fictional exec sponsor at Sample Co.",
+      "avatar": "assets/avatars/head-6.webp",
+      "preview": "previews/prep-account-briefings-for-execs.html"
+    },
+    {
+      "id": "prep-discovery-and-success-criteria",
+      "title": "Prep discovery and success criteria",
+      "type": "Agent",
+      "functions": [
+        "Sales"
+      ],
+      "description": "Prepares discovery questions, a success criteria document, and a short customer value story.",
+      "timeSaved": {
+        "value": "~1 hr",
+        "label": "saved per deal",
+        "detail": "per deal"
+      },
+      "cadence": {
+        "value": "5 deals a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "salesforce",
+        "calls",
+        "google"
+      ],
+      "steps": [
+        "Asks who you're meeting and what pain you expect",
+        "Writes 8 to 10 questions with what a good answer sounds like",
+        "Turns your call notes into a success criteria table, each row sourced",
+        "Drafts a short customer value story from the results"
+      ],
+      "previewNote": "Sample output for a fictional account executive at Sample Co.",
+      "avatar": "assets/avatars/head-7.webp",
+      "preview": "previews/prep-discovery-and-success-criteria.html"
+    },
+    {
+      "id": "find-accounts-like-your-best-customers",
+      "title": "Find accounts like your best customers",
+      "type": "Agent",
+      "functions": [
+        "Sales"
+      ],
+      "description": "Profiles one of your accounts, finds similar companies, and checks each one against your customers and open deals.",
+      "timeSaved": {
+        "value": "~2 hrs",
+        "label": "saved per search",
+        "detail": "per search"
+      },
+      "cadence": {
+        "value": "5 searches a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "web",
+        "salesforce",
+        "google"
+      ],
+      "steps": [
+        "Profiles the customer you name: industry, size, region and needs",
+        "Finds 10 to 25 similar companies on the web",
+        "Checks each one against your customers and open deals",
+        "Gives you a ranked list with why each one fits"
+      ],
+      "previewNote": "Sample output for a fictional sales leader at Sample Co.",
+      "avatar": "assets/avatars/human-1.webp",
+      "preview": "previews/find-accounts-like-your-best-customers.html"
+    },
+    {
+      "id": "prep-deal-reviews-for-your-team",
+      "title": "Prep deal reviews for your team",
+      "type": "Agent",
+      "functions": [
+        "Sales"
+      ],
+      "description": "Helps sales managers prep deal reviews, catch up on call notes, and spot deals that need escalating.",
+      "timeSaved": {
+        "value": "~2 hrs",
+        "label": "saved a week",
+        "detail": "a week"
+      },
+      "cadence": {
+        "value": "5 deal reviews a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "salesforce",
+        "calls",
+        "slack",
+        "google"
+      ],
+      "steps": [
+        "Pulls your team's open deals from your CRM",
+        "Catches up on recent calls, email and chat for each deal",
+        "Writes the questions to ask each rep",
+        "Flags deals that need an exec or a specialist"
+      ],
+      "previewNote": "Sample output for a fictional sales manager at Sample Co.",
+      "avatar": "assets/avatars/human-4-CP4CUw.webp",
+      "preview": "previews/prep-deal-reviews-for-your-team.html"
+    },
+    {
+      "id": "write-ready-to-send-outreach-to-a-prospect",
+      "title": "Write ready-to-send outreach to a prospect",
+      "type": "Agent",
+      "functions": [
+        "Sales"
+      ],
+      "description": "Ready to reach out today? Researches one prospect and drafts emails, a call script, a voicemail, and answers to likely objections.",
+      "timeSaved": {
+        "value": "~45 min",
+        "label": "saved per prospect",
+        "detail": "per prospect"
+      },
+      "cadence": {
+        "value": "5 prospects a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "web",
+        "salesforce",
+        "calls",
+        "google"
+      ],
+      "steps": [
+        "Researches the company on the web: news, plans and likely pains",
+        "Shows you a one-page summary to confirm",
+        "Writes five emails, a call script and a voicemail",
+        "Adds answers to the objections you're likely to hear"
+      ],
+      "previewNote": "Sample output for a fictional account executive at Sample Co.",
+      "avatar": "assets/avatars/human-5.webp",
+      "preview": "previews/write-ready-to-send-outreach-to-a-prospect.html"
+    },
+    {
+      "id": "plan-a-push-to-speed-up-deals",
+      "title": "Plan a push to speed up deals",
+      "type": "Agent",
+      "functions": [
+        "Sales"
+      ],
+      "description": "Plans a multi-touch campaign for a list of target accounts, with messages, channels, and success measures.",
+      "timeSaved": {
+        "value": "~2 hrs",
+        "label": "saved per campaign",
+        "detail": "per campaign"
+      },
+      "cadence": {
+        "value": "5 campaigns a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "salesforce",
+        "web",
+        "google"
+      ],
+      "steps": [
+        "Reads your target accounts and what they have in common",
+        "Finds three reasons they should act now, each with a source",
+        "Writes messages for each buyer role and picks the channel",
+        "Lays out the weeks, owners and success measures"
+      ],
+      "previewNote": "Sample output for a fictional sales leader at Sample Co.",
+      "avatar": "assets/avatars/legends-1.webp",
+      "preview": "previews/plan-a-push-to-speed-up-deals.html"
+    },
+    {
+      "id": "plan-how-to-win-a-target-account",
+      "title": "Plan how to win a target account",
+      "type": "Agent",
+      "functions": [
+        "Sales"
+      ],
+      "description": "For a key account you'll work over weeks: maps who's in the buying group, why they'd buy now, and which proof points fit, then drafts emails for each role, all cited.",
+      "timeSaved": {
+        "value": "~2 hrs",
+        "label": "saved per account",
+        "detail": "per account"
+      },
+      "cadence": {
+        "value": "5 account plans a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "salesforce",
+        "calls",
+        "web",
+        "slack"
+      ],
+      "steps": [
+        "Finds the account, its contacts and open deals in your CRM",
+        "Reads recent calls and company news",
+        "Maps the buying group and why they'd buy now",
+        "Picks proof points and drafts emails for each role, all cited"
+      ],
+      "previewNote": "Sample output for a fictional account executive at Sample Co.",
+      "avatar": "assets/avatars/legends-6.webp",
+      "preview": "previews/plan-how-to-win-a-target-account.html"
+    },
+    {
+      "id": "coach-sdrs-on-talk-tracks-and-cold-calls",
+      "title": "Coach SDRs on talk tracks and cold calls",
+      "type": "Agent",
+      "functions": [
+        "Sales"
+      ],
+      "description": "Helps sales development reps build talk tracks and outreach for target accounts, and coaches them around cold calls.",
+      "timeSaved": {
+        "value": "~30 min",
+        "label": "saved per account",
+        "detail": "per account"
+      },
+      "cadence": {
+        "value": "5 accounts a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "web",
+        "salesforce",
+        "calls"
+      ],
+      "steps": [
+        "Researches the account and finds a reason to call now",
+        "Writes a talk track: why them, why now, why us",
+        "Drafts an opener and answers to common brush-offs",
+        "Debriefs the call afterward with one thing to try next time"
+      ],
+      "previewNote": "Sample output for a fictional sales development rep at Sample Co.",
+      "avatar": "assets/avatars/legends-7-CcasDq.webp",
+      "preview": "previews/coach-sdrs-on-talk-tracks-and-cold-calls.html"
+    },
+    {
+      "id": "find-closed-lost-deals-worth-reopening",
+      "title": "Find closed-lost deals worth reopening",
+      "type": "Agent",
+      "functions": [
+        "Sales"
+      ],
+      "description": "Scores closed-lost deals and tells each rep which to reopen now, which to watch, and which to drop.",
+      "timeSaved": {
+        "value": "~2 hrs",
+        "label": "saved per review",
+        "detail": "per review"
+      },
+      "cadence": {
+        "value": "5 reviews a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "salesforce",
+        "sheet",
+        "web"
+      ],
+      "steps": [
+        "Reads your closed-lost deals from your CRM or a sheet",
+        "Works out why each deal really died",
+        "Checks for changes since: budget, new leaders, finished projects",
+        "Sorts them into reopen now, watch or drop, with a talk track"
+      ],
+      "previewNote": "Sample output for a fictional account executive at Sample Co.",
+      "avatar": "assets/avatars/legends-8.webp",
+      "preview": "previews/find-closed-lost-deals-worth-reopening.html"
+    },
+    {
+      "id": "coach-reps-from-their-recorded-calls",
+      "title": "Coach reps from their recorded calls",
+      "type": "Agent",
+      "functions": [
+        "Sales"
+      ],
+      "description": "Turns recorded calls and CRM activity into call performance reports and coaching plans for each rep.",
+      "timeSaved": {
+        "value": "~1 hr",
+        "label": "saved per rep",
+        "detail": "per rep"
+      },
+      "cadence": {
+        "value": "5 reps a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "calls",
+        "salesforce",
+        "sheet"
+      ],
+      "steps": [
+        "Reads the rep's recorded calls and call activity",
+        "Works out connect rate, talk time and next steps, each with its source",
+        "Picks what's working and what to fix, with call examples",
+        "Writes a short coaching plan for the week"
+      ],
+      "previewNote": "Sample output for a fictional sales manager at Sample Co.",
+      "avatar": "assets/avatars/legends-9.webp",
+      "preview": "previews/coach-reps-from-their-recorded-calls.html"
+    },
+    {
+      "id": "move-a-deal-to-its-next-stage",
+      "title": "Move a deal to its next stage with MEDDPICC",
+      "type": "Agent",
+      "functions": [
+        "Sales"
+      ],
+      "description": "Scores each MEDDPICC pillar from cited call and meeting notes, checks the deal against your sales process, and tells the rep what to do to reach the next stage.",
+      "timeSaved": {
+        "value": "~45 min",
+        "label": "saved per deal",
+        "detail": "per deal"
+      },
+      "cadence": {
+        "value": "5 deals a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "salesforce",
+        "calls",
+        "google",
+        "slack"
+      ],
+      "steps": [
+        "Reads the deal from your CRM and its recent calls",
+        "Rates each part of your sales process, citing a record or a call",
+        "Names what's missing for the next stage",
+        "Gives the rep the next steps, in order"
+      ],
+      "previewNote": "Sample output for a fictional account executive at Sample Co.",
+      "avatar": "assets/avatars/animal-5.webp",
+      "preview": "previews/move-a-deal-to-its-next-stage.html"
+    },
+    {
+      "id": "turn-notes-into-client-ready-decks-and-docs",
+      "title": "Turn notes into client-ready decks and docs",
+      "type": "Agent",
+      "functions": [
+        "Sales"
+      ],
+      "description": "Turns briefs, call notes, and rough ideas into finished client-facing decks, one-pagers, and emails, on brand.",
+      "timeSaved": {
+        "value": "~1.5 hrs",
+        "label": "saved per asset",
+        "detail": "per asset"
+      },
+      "cadence": {
+        "value": "5 assets a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "google",
+        "salesforce",
+        "calls"
+      ],
+      "steps": [
+        "Reads your notes, the deal in your CRM and recent calls",
+        "Plans the story, slide by slide",
+        "Builds the deck, one-pager or email on brand",
+        "Saves it to your drive, with every number sourced"
+      ],
+      "previewNote": "Sample output for a fictional customer success manager at Sample Co.",
+      "avatar": "assets/avatars/furry-5.webp",
+      "preview": "previews/turn-notes-into-client-ready-decks-and-docs.html"
+    },
+    {
+      "id": "find-the-right-sales-collateral",
+      "title": "Find the right sales collateral",
+      "type": "Agent",
+      "functions": [
+        "Sales"
+      ],
+      "description": "Finds the right collateral from your enablement library, builds pre-call briefs, and helps new reps ramp up.",
+      "timeSaved": {
+        "value": "~15 min",
+        "label": "saved per search",
+        "detail": "per search"
+      },
+      "cadence": {
+        "value": "5 searches a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "slack",
+        "google",
+        "salesforce"
+      ],
+      "steps": [
+        "Reads your enablement library and the documents it links to",
+        "Finds the assets that fit your deal and meeting",
+        "Says in one line what each covers and when to use it",
+        "Names the closest option when something doesn't exist yet"
+      ],
+      "previewNote": "Sample output for a fictional account executive at Sample Co.",
+      "avatar": "assets/avatars/furry-6.webp",
+      "preview": "previews/find-the-right-sales-collateral.html"
+    },
+    {
+      "id": "match-a-deal-to-a-customer-win-story",
+      "title": "Match a deal to a customer win story",
+      "type": "Agent",
+      "functions": [
+        "Sales"
+      ],
+      "description": "Matches an early deal to the closest won customer and writes a one-page value story with talking points.",
+      "timeSaved": {
+        "value": "~45 min",
+        "label": "saved per deal",
+        "detail": "per deal"
+      },
+      "cadence": {
+        "value": "5 deals a day",
+        "detail": "every workday"
+      },
+      "connectors": [
+        "salesforce",
+        "google",
+        "slack"
+      ],
+      "steps": [
+        "Profiles your deal from the CRM: industry, size, region and pain",
+        "Searches your win story library for the closest match",
+        "Writes a one-page value story: challenge, approach, results",
+        "Adds talking points that connect it to your deal"
+      ],
+      "previewNote": "Sample output for a fictional account executive at Sample Co.",
+      "avatar": "assets/avatars/furry-7.webp",
+      "preview": "previews/match-a-deal-to-a-customer-win-story.html"
+    },
+    {
+      "id": "see-every-email-thread-that-s-gone-quiet",
+      "title": "See every email thread that's gone quiet",
+      "type": "App",
+      "functions": [
+        "Sales"
+      ],
+      "description": "Shows every external email thread that's gone quiet, who's waiting on whom, and drafts the nudge.",
+      "timeSaved": {
+        "value": "~1 hr",
+        "label": "saved a week",
+        "detail": "a week"
+      },
+      "cadence": {
+        "value": "Use it every day",
+        "detail": "all week"
+      },
+      "connectors": [
+        "google",
+        "mail"
+      ],
+      "steps": [
+        "Reads your email threads from the last 30 days with someone outside your company",
+        "Sorts them into waiting on you and waiting on them",
+        "Flags threads quiet for 3 days or more, oldest first",
+        "Writes a short nudge you can save as a draft. It never sends"
+      ],
+      "previewNote": "Sample output for a fictional account executive at Sample Co.",
+      "avatar": "assets/avatars/furry-8.webp",
+      "preview": "previews/see-every-email-thread-that-s-gone-quiet.html"
+    }
+  ]
+}
