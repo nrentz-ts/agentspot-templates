@@ -25,10 +25,13 @@
 
   /* Library: filters and search */
   main { max-width: 1280px; margin: 0 auto; padding: 32px 40px 80px; box-sizing: border-box; }
-  .filters { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+  .filters { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
   .pills { display: flex; gap: 8px; flex-wrap: wrap; }
-  .pills.functions { flex: 1 1 600px; }
-  .pills.types { margin-top: 12px; font-family: 'Geist Mono', monospace; font-size: 13px; }
+  /* Team filters stay on one line; on narrow screens they scroll sideways instead of wrapping. */
+  .pills.functions { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -40px; padding: 0 40px; }
+  .pills.functions::-webkit-scrollbar { display: none; }
+  .pills.functions .pill { white-space: nowrap; flex-shrink: 0; }
+  .pills.types { font-family: 'Geist Mono', monospace; font-size: 13px; }
   .pill { border: 1px solid #ECDFD3; background: #fff; color: #09090B; border-radius: 999px; padding: 9px 16px; font: inherit; font-size: 14px; cursor: pointer; }
   .pills.types .pill { padding: 10px 16px; font-size: 13px; display: flex; align-items: center; gap: 6px; }
   .pill[aria-pressed="true"] { border-color: #4842A6; background: #F3F2FF; color: #4842A6; }
@@ -100,14 +103,14 @@
 </section>
 
 <main>
+  <div class="pills functions" id="functions" role="group" aria-label="Filter by team"></div>
   <div class="filters">
-    <div class="pills functions" id="functions" role="group" aria-label="Filter by team"></div>
+    <div class="pills types" id="types" role="group" aria-label="Filter by type"></div>
     <label class="search">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
       <input id="search" placeholder="Search the library" aria-label="Search the library">
     </label>
   </div>
-  <div class="pills types" id="types" role="group" aria-label="Filter by type"></div>
   <p class="count" id="count"></p>
   <div class="grid" id="grid"></div>
   <p class="empty" id="empty" hidden>No templates match. Try another team or search word.</p>
