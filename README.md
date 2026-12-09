@@ -15,7 +15,7 @@ This repo is the working reference for how the library should look and behave. O
 | `data/templates.json` | All templates and their copy. **This is the source of truth for content.** |
 | `previews/<id>.html` | The "What you get" sample for each template, as an HTML fragment with inline styles. |
 | `assets/avatars/` | Agent avatars (`.webp`), the same ones as on thoughtspot.com/agentspot/library today. |
-| `assets/connectors/` | Connector icons: brand logos (`.png`) and generic tool icons (`.svg`, such as mail, calendar, CRM). |
+| `assets/connectors/` | Logos of the 9 connectors the templates use: Google Workspace, Slack, Salesforce, Jira, Gong, GitHub, Zoom, Zendesk and HubSpot. |
 
 The copy is final and approved: titles and descriptions are word for word from the approved template doc. Please don't edit the wording. Ask Nicolas Rentz if something needs to change.
 
@@ -38,7 +38,7 @@ The copy is final and approved: titles and descriptions are word for word from t
 | `timeSaved.value` + `timeSaved.label` | Card footer, for example "**~1 hr** saved a week". |
 | `timeSaved.value` + `timeSaved.detail` | Pop-up "Time saved" tile. |
 | `cadence.value` + `cadence.detail` | Pop-up "Free each week" tile. |
-| `connectors` | Connector keys. Icons are shown overlapping, on the card and in the third pop-up tile. |
+| `connectors` | Connector keys. Icons are shown overlapping, on the card and in the third pop-up tile. Two templates use only built-in web search and have none: their card shows no icons, and the pop-up shows two tiles instead of three. |
 | `avatar` | Avatar image path. |
 | `preview` + `previewNote` | "What you get" section. The note is the small grey line under the preview. |
 | `steps` | "How it works": a numbered list. |

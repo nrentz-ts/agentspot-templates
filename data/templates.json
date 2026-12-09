@@ -25,10 +25,6 @@
       "name": "Slack",
       "icon": "assets/connectors/slack.png"
     },
-    "notion": {
-      "name": "Notion",
-      "icon": "assets/connectors/notion.png"
-    },
     "salesforce": {
       "name": "Salesforce",
       "icon": "assets/connectors/salesforce.png"
@@ -37,81 +33,25 @@
       "name": "HubSpot",
       "icon": "assets/connectors/hubspot.png"
     },
-    "docusign": {
-      "name": "DocuSign",
-      "icon": "assets/connectors/docusign.png"
+    "jira": {
+      "name": "Jira",
+      "icon": "assets/connectors/jira.svg"
     },
-    "rippling": {
-      "name": "Rippling",
-      "icon": "assets/connectors/rippling.png"
+    "github": {
+      "name": "GitHub",
+      "icon": "assets/connectors/github.svg"
     },
-    "gusto": {
-      "name": "Gusto",
-      "icon": "assets/connectors/gusto.png"
+    "gong": {
+      "name": "Gong",
+      "icon": "assets/connectors/gong.svg"
     },
-    "snowflake": {
-      "name": "Snowflake",
-      "icon": "assets/connectors/snowflake.png"
+    "zoom": {
+      "name": "Zoom",
+      "icon": "assets/connectors/zoom.svg"
     },
-    "stripe": {
-      "name": "Stripe",
-      "icon": "assets/connectors/stripe.png"
-    },
-    "ramp": {
-      "name": "Ramp",
-      "icon": "assets/connectors/ramp.png"
-    },
-    "mercury": {
-      "name": "Mercury",
-      "icon": "assets/connectors/mercury.png"
-    },
-    "harvey": {
-      "name": "Harvey",
-      "icon": "assets/connectors/harvey.png"
-    },
-    "mail": {
-      "name": "Email",
-      "icon": "assets/connectors/mail.svg"
-    },
-    "calendar": {
-      "name": "Calendar",
-      "icon": "assets/connectors/calendar.svg"
-    },
-    "sheet": {
-      "name": "Spreadsheet",
-      "icon": "assets/connectors/sheet.svg"
-    },
-    "docs": {
-      "name": "Documents",
-      "icon": "assets/connectors/docs.svg"
-    },
-    "chat": {
-      "name": "Team chat",
-      "icon": "assets/connectors/chat.svg"
-    },
-    "crm": {
-      "name": "CRM",
-      "icon": "assets/connectors/crm.svg"
-    },
-    "tickets": {
-      "name": "Ticketing",
-      "icon": "assets/connectors/tickets.svg"
-    },
-    "code": {
-      "name": "Code repository",
-      "icon": "assets/connectors/code.svg"
-    },
-    "calls": {
-      "name": "Call recordings",
-      "icon": "assets/connectors/calls.svg"
-    },
-    "web": {
-      "name": "Web search",
-      "icon": "assets/connectors/web.svg"
-    },
-    "upload": {
-      "name": "File you attach",
-      "icon": "assets/connectors/upload.svg"
+    "zendesk": {
+      "name": "Zendesk",
+      "icon": "assets/connectors/zendesk.svg"
     }
   },
   "templates": [
@@ -166,9 +106,9 @@
       },
       "connectors": [
         "google",
-        "calls",
+        "zoom",
         "slack",
-        "tickets"
+        "jira"
       ],
       "steps": [
         "Finds the meeting on your calendar and its real attendee list",
@@ -200,7 +140,7 @@
       "connectors": [
         "google",
         "slack",
-        "tickets"
+        "jira"
       ],
       "steps": [
         "Scans your sent mail, chat and tracker for requests from the last 2 weeks",
@@ -231,7 +171,7 @@
       },
       "connectors": [
         "google",
-        "tickets",
+        "jira",
         "slack"
       ],
       "steps": [
@@ -265,7 +205,7 @@
         "google",
         "salesforce",
         "slack",
-        "tickets"
+        "jira"
       ],
       "steps": [
         "Pulls today's calendar and the emails waiting on your reply",
@@ -296,7 +236,7 @@
       },
       "connectors": [
         "slack",
-        "calls",
+        "gong",
         "google"
       ],
       "steps": [
@@ -329,7 +269,7 @@
       "connectors": [
         "google",
         "slack",
-        "tickets"
+        "jira"
       ],
       "steps": [
         "Looks back 2 weeks through your sent mail and Slack asks",
@@ -362,8 +302,8 @@
       },
       "connectors": [
         "google",
-        "tickets",
-        "code"
+        "jira",
+        "github"
       ],
       "steps": [
         "Collects your meetings, the docs you edited and the emails you sent this week",
@@ -396,8 +336,7 @@
       "connectors": [
         "google",
         "salesforce",
-        "calls",
-        "web"
+        "gong"
       ],
       "steps": [
         "Finds meetings in the next 5 workdays with people outside your company",
@@ -427,9 +366,8 @@
         "detail": "every workday"
       },
       "connectors": [
-        "upload",
         "google",
-        "tickets"
+        "jira"
       ],
       "steps": [
         "Reads the engineering incident report you attach or point to",
@@ -461,8 +399,7 @@
       "connectors": [
         "salesforce",
         "google",
-        "slack",
-        "web"
+        "slack"
       ],
       "steps": [
         "Asks who the customer is, who you're meeting and what they want",
@@ -492,7 +429,6 @@
         "detail": "every workday"
       },
       "connectors": [
-        "upload",
         "google",
         "slack"
       ],
@@ -525,7 +461,7 @@
       },
       "connectors": [
         "salesforce",
-        "sheet"
+        "google"
       ],
       "steps": [
         "Reads last month's closed-won deals from your CRM or sheet",
@@ -555,7 +491,7 @@
         "detail": "every workday"
       },
       "connectors": [
-        "tickets",
+        "zendesk",
         "salesforce",
         "google"
       ],
@@ -589,8 +525,7 @@
       "connectors": [
         "salesforce",
         "google",
-        "calls",
-        "web"
+        "gong"
       ],
       "steps": [
         "Finds today's customer calls on your calendar",
@@ -653,8 +588,8 @@
       },
       "connectors": [
         "salesforce",
-        "tickets",
-        "calls",
+        "jira",
+        "gong",
         "slack"
       ],
       "steps": [
@@ -718,8 +653,7 @@
       "connectors": [
         "google",
         "salesforce",
-        "calls",
-        "web"
+        "gong"
       ],
       "steps": [
         "Finds business reviews on your calendar in the next 7 days",
@@ -750,8 +684,7 @@
       },
       "connectors": [
         "google",
-        "tickets",
-        "upload"
+        "jira"
       ],
       "steps": [
         "Reads the design doc, the test plan and your QA standards",
@@ -782,8 +715,7 @@
       },
       "connectors": [
         "google",
-        "tickets",
-        "upload"
+        "jira"
       ],
       "steps": [
         "Reads your internal root-cause notes and incident timeline",
@@ -813,7 +745,7 @@
         "detail": "every workday"
       },
       "connectors": [
-        "tickets",
+        "jira",
         "slack"
       ],
       "steps": [
@@ -845,9 +777,8 @@
       },
       "connectors": [
         "google",
-        "tickets",
-        "code",
-        "upload"
+        "jira",
+        "github"
       ],
       "steps": [
         "Reads your design doc, and your code if it's connected",
@@ -879,7 +810,7 @@
       "connectors": [
         "slack",
         "google",
-        "tickets"
+        "jira"
       ],
       "steps": [
         "Reads the bug report from chat, email, a screenshot or a ticket",
@@ -910,8 +841,7 @@
       },
       "connectors": [
         "google",
-        "tickets",
-        "upload"
+        "jira"
       ],
       "steps": [
         "Reads the design doc, runbook and any launch checklist",
@@ -942,7 +872,7 @@
       },
       "connectors": [
         "slack",
-        "tickets",
+        "jira",
         "google"
       ],
       "steps": [
@@ -974,7 +904,7 @@
       },
       "connectors": [
         "slack",
-        "tickets",
+        "jira",
         "google"
       ],
       "steps": [
@@ -1006,7 +936,7 @@
       },
       "connectors": [
         "google",
-        "code"
+        "github"
       ],
       "steps": [
         "Finds docs shared with you for review and comments that mention you",
@@ -1037,8 +967,7 @@
       },
       "connectors": [
         "google",
-        "tickets",
-        "upload"
+        "jira"
       ],
       "steps": [
         "Reads your current plans, contracts and system list",
@@ -1068,7 +997,7 @@
         "detail": "every workday"
       },
       "connectors": [
-        "tickets",
+        "jira",
         "slack"
       ],
       "steps": [
@@ -1101,7 +1030,7 @@
       "connectors": [
         "google",
         "slack",
-        "tickets"
+        "jira"
       ],
       "steps": [
         "Reads the change details from your email, chat or change ticket",
@@ -1131,9 +1060,7 @@
         "detail": "every workday"
       },
       "connectors": [
-        "google",
-        "upload",
-        "web"
+        "google"
       ],
       "steps": [
         "Reads the design doc, diagrams or API spec",
@@ -1162,9 +1089,7 @@
         "value": "Use it every day",
         "detail": "all week"
       },
-      "connectors": [
-        "web"
-      ],
+      "connectors": [],
       "steps": [
         "You type the vendor's name and what data you'd share",
         "Searches the web for certifications, breaches and outages",
@@ -1193,7 +1118,6 @@
         "detail": "all week"
       },
       "connectors": [
-        "web",
         "google"
       ],
       "steps": [
@@ -1224,7 +1148,6 @@
         "detail": "every workday"
       },
       "connectors": [
-        "upload",
         "google"
       ],
       "steps": [
@@ -1255,8 +1178,7 @@
         "detail": "every workday"
       },
       "connectors": [
-        "google",
-        "upload"
+        "google"
       ],
       "steps": [
         "Reads your policies, past versions and evidence",
@@ -1287,8 +1209,7 @@
       },
       "connectors": [
         "google",
-        "crm",
-        "upload"
+        "salesforce"
       ],
       "steps": [
         "Reads your contracts register or CRM export",
@@ -1317,9 +1238,7 @@
         "value": "5 questions a day",
         "detail": "every workday"
       },
-      "connectors": [
-        "web"
-      ],
+      "connectors": [],
       "steps": [
         "You ask about a topic, like new privacy rules in the EU",
         "Searches regulators, courts and legal news",
@@ -1349,8 +1268,7 @@
       },
       "connectors": [
         "google",
-        "sheet",
-        "crm"
+        "salesforce"
       ],
       "steps": [
         "Reads your contracts register, one row per contract",
@@ -1380,7 +1298,6 @@
         "detail": "every week"
       },
       "connectors": [
-        "web",
         "google"
       ],
       "steps": [
@@ -1411,9 +1328,7 @@
         "detail": "every workday"
       },
       "connectors": [
-        "upload",
-        "sheet",
-        "docs"
+        "google"
       ],
       "steps": [
         "Reads your sales transaction files: customer, SKU, source document and amount",
@@ -1443,9 +1358,7 @@
         "detail": "every workday"
       },
       "connectors": [
-        "upload",
-        "sheet",
-        "docs"
+        "google"
       ],
       "steps": [
         "Reads the journal entry and its supporting files",
@@ -1475,8 +1388,7 @@
         "detail": "every workday"
       },
       "connectors": [
-        "upload",
-        "sheet"
+        "google"
       ],
       "steps": [
         "Reads your forecast, arrangements, plan details and offering mapping files",
@@ -1506,9 +1418,7 @@
         "detail": "every workday"
       },
       "connectors": [
-        "upload",
-        "sheet",
-        "docs"
+        "google"
       ],
       "steps": [
         "Reads your sales transactions and your standalone selling price methodology memo",
@@ -1538,8 +1448,7 @@
         "detail": "every workday"
       },
       "connectors": [
-        "upload",
-        "sheet"
+        "google"
       ],
       "steps": [
         "Reads your sales order export for the last two fiscal years",
@@ -1569,8 +1478,7 @@
         "detail": "all week"
       },
       "connectors": [
-        "google",
-        "sheet"
+        "google"
       ],
       "steps": [
         "Reads your budget vs actual sheet and confirms which columns are which",
@@ -1600,9 +1508,7 @@
         "detail": "all week"
       },
       "connectors": [
-        "google",
-        "sheet",
-        "mail"
+        "google"
       ],
       "steps": [
         "Finds new emails with invoices or receipts attached",
@@ -1633,8 +1539,7 @@
       },
       "connectors": [
         "google",
-        "slack",
-        "docs"
+        "slack"
       ],
       "steps": [
         "Takes a question, like \"how do we position against a rival?\"",
@@ -1664,9 +1569,7 @@
         "detail": "every workday"
       },
       "connectors": [
-        "google",
-        "upload",
-        "docs"
+        "google"
       ],
       "steps": [
         "Reads your launch brief, PRD or feature doc",
@@ -1696,9 +1599,7 @@
         "detail": "every workday"
       },
       "connectors": [
-        "google",
-        "upload",
-        "web"
+        "google"
       ],
       "steps": [
         "Reads your interview notes, results and before-and-after numbers",
@@ -1728,9 +1629,7 @@
         "detail": "every workday"
       },
       "connectors": [
-        "google",
-        "upload",
-        "docs"
+        "google"
       ],
       "steps": [
         "Reads your campaign brief",
@@ -1761,8 +1660,7 @@
       },
       "connectors": [
         "google",
-        "hubspot",
-        "docs"
+        "hubspot"
       ],
       "steps": [
         "Asks who it's for and what you want them to do",
@@ -1792,8 +1690,7 @@
         "detail": "all week"
       },
       "connectors": [
-        "google",
-        "docs"
+        "google"
       ],
       "steps": [
         "Reads your brand guidelines and turns them into a checklist",
@@ -1823,7 +1720,6 @@
         "detail": "every week"
       },
       "connectors": [
-        "web",
         "google"
       ],
       "steps": [
@@ -1854,7 +1750,6 @@
         "detail": "every workday"
       },
       "connectors": [
-        "web",
         "slack"
       ],
       "steps": [
@@ -1885,9 +1780,7 @@
         "detail": "every workday"
       },
       "connectors": [
-        "google",
-        "docs",
-        "web"
+        "google"
       ],
       "steps": [
         "Asks for the role title, level and team",
@@ -1917,9 +1810,7 @@
         "detail": "every workday"
       },
       "connectors": [
-        "upload",
-        "google",
-        "sheet"
+        "google"
       ],
       "steps": [
         "Reads the job description and lists its must-haves",
@@ -1949,9 +1840,8 @@
         "detail": "every workday"
       },
       "connectors": [
-        "upload",
-        "calls",
-        "docs"
+        "zoom",
+        "google"
       ],
       "steps": [
         "Reads the interview transcript",
@@ -1981,7 +1871,6 @@
         "detail": "every workday"
       },
       "connectors": [
-        "web",
         "slack"
       ],
       "steps": [
@@ -2013,7 +1902,6 @@
       },
       "connectors": [
         "google",
-        "docs",
         "slack"
       ],
       "steps": [
@@ -2044,9 +1932,7 @@
         "detail": "all week"
       },
       "connectors": [
-        "google",
-        "sheet",
-        "docs"
+        "google"
       ],
       "steps": [
         "Reads the job description and lists its must-haves",
@@ -2076,9 +1962,7 @@
         "detail": "all week"
       },
       "connectors": [
-        "google",
-        "calendar",
-        "docs"
+        "google"
       ],
       "steps": [
         "Finds interviews on your calendar in the next two workdays",
@@ -2108,9 +1992,7 @@
         "detail": "every workday"
       },
       "connectors": [
-        "google",
-        "upload",
-        "docs"
+        "google"
       ],
       "steps": [
         "Reads your changelog, release notes or ticket list",
@@ -2140,9 +2022,7 @@
         "detail": "every workday"
       },
       "connectors": [
-        "google",
-        "web",
-        "docs"
+        "google"
       ],
       "steps": [
         "Takes your question, like \"should we build Teams delivery now?\"",
@@ -2172,9 +2052,8 @@
         "detail": "every workday"
       },
       "connectors": [
-        "web",
-        "tickets",
-        "docs"
+        "jira",
+        "google"
       ],
       "steps": [
         "Reads the docs section you name",
@@ -2204,8 +2083,7 @@
         "detail": "all week"
       },
       "connectors": [
-        "google",
-        "sheet"
+        "google"
       ],
       "steps": [
         "Reads your feedback sheet, one row per comment",
@@ -2237,8 +2115,7 @@
       "connectors": [
         "salesforce",
         "google",
-        "slack",
-        "web"
+        "slack"
       ],
       "steps": [
         "Reads the account's deal, renewal date and owner from your CRM",
@@ -2269,7 +2146,7 @@
       },
       "connectors": [
         "salesforce",
-        "calls",
+        "gong",
         "google"
       ],
       "steps": [
@@ -2300,7 +2177,6 @@
         "detail": "every workday"
       },
       "connectors": [
-        "web",
         "salesforce",
         "google"
       ],
@@ -2333,7 +2209,7 @@
       },
       "connectors": [
         "salesforce",
-        "calls",
+        "gong",
         "slack",
         "google"
       ],
@@ -2365,9 +2241,8 @@
         "detail": "every workday"
       },
       "connectors": [
-        "web",
         "salesforce",
-        "calls",
+        "gong",
         "google"
       ],
       "steps": [
@@ -2399,7 +2274,6 @@
       },
       "connectors": [
         "salesforce",
-        "web",
         "google"
       ],
       "steps": [
@@ -2431,8 +2305,7 @@
       },
       "connectors": [
         "salesforce",
-        "calls",
-        "web",
+        "gong",
         "slack"
       ],
       "steps": [
@@ -2463,9 +2336,8 @@
         "detail": "every workday"
       },
       "connectors": [
-        "web",
         "salesforce",
-        "calls"
+        "gong"
       ],
       "steps": [
         "Researches the account and finds a reason to call now",
@@ -2496,8 +2368,7 @@
       },
       "connectors": [
         "salesforce",
-        "sheet",
-        "web"
+        "google"
       ],
       "steps": [
         "Reads your closed-lost deals from your CRM or a sheet",
@@ -2527,9 +2398,9 @@
         "detail": "every workday"
       },
       "connectors": [
-        "calls",
+        "gong",
         "salesforce",
-        "sheet"
+        "google"
       ],
       "steps": [
         "Reads the rep's recorded calls and call activity",
@@ -2560,7 +2431,7 @@
       },
       "connectors": [
         "salesforce",
-        "calls",
+        "gong",
         "google",
         "slack"
       ],
@@ -2594,7 +2465,7 @@
       "connectors": [
         "google",
         "salesforce",
-        "calls"
+        "gong"
       ],
       "steps": [
         "Reads your notes, the deal in your CRM and recent calls",
@@ -2688,8 +2559,7 @@
         "detail": "all week"
       },
       "connectors": [
-        "google",
-        "mail"
+        "google"
       ],
       "steps": [
         "Reads your email threads from the last 30 days with someone outside your company",

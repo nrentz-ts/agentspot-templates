@@ -72,7 +72,7 @@
   .d-cta { flex-shrink: 0; text-decoration: none; background: #0B1026; color: #fff; border-radius: 999px; padding: 11px 22px; font-size: 14px; font-weight: 500; }
   .d-cta:hover { color: #fff; }
   .d-desc { margin: 22px 0 28px; font-size: 15px; line-height: 25px; color: #5B5B66; }
-  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .tiles { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; }
   .tile { background: #F3F2FF; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; }
   .tile small { font-size: 12px; color: #5B5B66; }
   .tile b { font-size: 17px; }
@@ -111,7 +111,7 @@
   <p class="count" id="count"></p>
   <div class="grid" id="grid"></div>
   <p class="empty" id="empty" hidden>No templates match. Try another team or search word.</p>
-  <p class="disclaimer">Avatars and brand logos are the ones on thoughtspot.com/agentspot/library today; the gray-line icons stand for a kind of tool (email, calendar, CRM…). All figures, companies and people are sample content.</p>
+  <p class="disclaimer">All figures, companies and people are sample content.</p>
 </main>
 
 <div class="overlay" id="overlay" hidden>
@@ -160,7 +160,7 @@ function renderGrid() {
   </span>
   <span class="card-bottom">
     <span class="card-saved"><b>${esc(t.timeSaved.value)}</b> ${esc(t.timeSaved.label)}</span>
-    <span class="card-row"><span class="logos">${logosHtml(t.connectors)}</span><span class="card-cta">Try it now</span></span>
+    <span class="card-row"><span class="logos">${logosHtml(t.connectors)}</span><span class="card-cta">See details</span></span>
   </span>
 </button>`;
   }).join('');
@@ -183,7 +183,7 @@ async function openTemplate(id) {
 <div class="tiles">
   <div class="tile"><small>Time saved</small><b>${esc(t.timeSaved.value)}</b><small>${esc(t.timeSaved.detail)}</small></div>
   <div class="tile"><small>Free each week</small><b>${esc(t.cadence.value)}</b><small>${esc(t.cadence.detail)}</small></div>
-  <div class="tile logos-tile">${logosHtml(t.connectors)}</div>
+  ${t.connectors.length ? `<div class="tile logos-tile">${logosHtml(t.connectors)}</div>` : ''}
 </div>
 <h3 class="d-section"><i></i><span>What you get</span><i></i></h3>
 ${preview}
