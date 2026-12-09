@@ -7,7 +7,7 @@ This repo is the working reference for how the library should look and behave. O
 > [!WARNING]
 > **The top of the page is a placeholder. Do not ship it.** The site header (the "AgentSpot" text, the Solutions / Library / Pricing / Compare / Resources nav, "Try it now" and "Log in") and the hero ("A digital workforce for every team.") only exist so this page runs on its own. The nav items are not links and "Log in" goes nowhere. Replace both with the real thoughtspot.com header and hero. Everything from the team filters down is the real library.
 
-- **Live version:** _add the Vercel link here_
+- **Live version:** https://agentspot-templates.vercel.app/
 - **Run it locally:** from the repo folder, run `npx serve .` and open the URL it prints. (Opening `index.html` straight from disk won't work: the page loads its data with `fetch`.)
 
 ## What's in the repo
