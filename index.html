@@ -43,7 +43,6 @@
   .pill { border: 1px solid #ECDFD3; background: #fff; color: #09090B; border-radius: 999px; padding: 9px 16px; font: inherit; font-size: 14px; cursor: pointer; }
   .pills.types .pill { padding: 10px 16px; font-size: 13px; display: flex; align-items: center; gap: 6px; }
   .pill[aria-pressed="true"] { border-color: #4842A6; background: #F3F2FF; color: #4842A6; }
-  .pill .n { margin-left: 6px; opacity: .5; }
   .pill .dot { width: 7px; height: 7px; border-radius: 50%; }
   .search { display: flex; align-items: center; gap: 8px; width: 300px; height: 40px; box-sizing: border-box; border: 1px solid #ECDFD3; background: #fff; border-radius: 999px; padding: 0 14px; font-size: 14px; color: #71717A; }
   .search:focus-within { border-color: #4842A6; }
@@ -243,14 +242,9 @@ function shown() {
     && (!words || (t.title + ' ' + t.description).toLowerCase().includes(words)));
 }
 
-// Team pills show how many templates each team has, within the selected type.
-function teamCount(f) {
-  return DATA.templates.filter((t) => t.functions.includes(f) && (state.type === 'All' || t.type === state.type)).length;
-}
-
 function renderFilters() {
   $('functions').innerHTML = ['All', ...DATA.functions].map((f) =>
-    `<button class="pill" data-fn="${esc(f)}" aria-pressed="${state.fn === f}">${esc(f)}${f === 'All' ? '' : `<span class="n">${teamCount(f)}</span>`}</button>`).join('');
+    `<button class="pill" data-fn="${esc(f)}" aria-pressed="${state.fn === f}">${esc(f)}</button>`).join('');
   $('types').innerHTML = TYPE_FILTERS.map(([k, label]) =>
     `<button class="pill" data-type="${k}" aria-pressed="${state.type === k}">${TYPE_DOTS[k] ? `<i class="dot" style="background: ${TYPE_DOTS[k]}"></i>` : ''}${label}</button>`).join('');
 }

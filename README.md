@@ -48,7 +48,7 @@ The copy is final and approved: titles and descriptions are word for word from t
 
 ## Behavior
 
-- **Team filter** (top row of pills): one at a time. "All" shows everything. Each team pill shows how many templates it has, within the selected type (for example "Sales 16"); "All" has no number. The row always stays on one line. When the screen is too narrow for all 11 pills, it scrolls sideways (swipe, trackpad or mouse wheel), and a fade with an arrow button appears on whichever side has more pills, so it also works with a plain mouse.
+- **Team filter** (top row of pills): one at a time. "All" shows everything. The row always stays on one line. When the screen is too narrow for all 11 pills, it scrolls sideways (swipe, trackpad or mouse wheel), and a fade with an arrow button appears on whichever side has more pills, so it also works with a plain mouse.
 - **Type filter** (second row): View all, Workflows, Agents, Apps, then search after a thin divider. It combines with the team filter.
 - **Search** (right after the type pills, "Search all templates"): matches the title and description. Typing a search resets both filters to All, so it searches the whole library.
 - **Count line**: "All templates" when nothing is filtered (no total on purpose). Once you filter: "10 templates". Once you search: "3 templates match "contract"". If nothing matches: "No templates match. Try another team or search word."
