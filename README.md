@@ -4,6 +4,9 @@ Updates to the Library part of the AgentSpot website: 81 templates (61 agents, 1
 
 This repo is the working reference for how the library should look and behave. Open the live version, click around, then build it into the website.
 
+> [!WARNING]
+> **The top of the page is a placeholder. Do not ship it.** The site header (the "AgentSpot" text, the Solutions / Library / Pricing / Compare / Resources nav, "Try it now" and "Log in") and the hero ("A digital workforce for every team.") only exist so this page runs on its own. The nav items are not links and "Log in" goes nowhere. Replace both with the real thoughtspot.com header and hero. Everything from the team filters down is the real library.
+
 - **Live version:** _add the Vercel link here_
 - **Run it locally:** from the repo folder, run `npx serve .` and open the URL it prints. (Opening `index.html` straight from disk won't work: the page loads its data with `fetch`.)
 
@@ -49,7 +52,11 @@ The copy is final and approved: titles and descriptions are word for word from t
 - **Type filter** (second row, with search on the right): View all, Workflows, Agents, Apps. It combines with the team filter.
 - **Search**: matches the title and description. Typing a search resets both filters to All, so it searches the whole library.
 - **Count**: "81 items", updated with the filters. If nothing matches: "No templates match. Try another team or search word."
-- **Pop-up**: opens on card click and closes on a backdrop click or Esc. The page behind doesn't scroll while it's open. The black "Try it now" buttons (in the site header and at the top right of the pop-up) go to https://www.thoughtspot.com/agentspot/try-now. Clicking anywhere on a card opens its pop-up.
+- **Template details**: clicking anywhere on a card opens its details. The page behind doesn't scroll while they're open.
+  - **Desktop and tablet**: a pop-up that closes on a backdrop click or Esc.
+  - **Phones (640px wide and under)**: a full-screen page with a sticky "‹ All templates" bar at the top to go back. Workflow steps stack top to bottom, and wide app previews scroll sideways inside their window.
+- **"Try it now"**: the black buttons (in the site header and at the top right of the template details) go to the sign-up page, https://www.thoughtspot.com/agentspot/try-now. They don't open the specific template.
+- **A link per template (nice to have, your call):** each template has its own URL, the page address plus `#<id>`, for example `…/library#see-who-owes-you-a-reply-every-monday`. Opening that link opens the template directly, and the browser's back button closes it. It's built and working here, but **the web team decides whether to keep it**: it's not required for launch, and you may prefer real pages per template (`/library/<id>`), which search engines can index. The code is the `syncWithUrl` part of `index.html`; leave it out and everything else still works.
 
 ## Style spec
 
@@ -86,3 +93,18 @@ Each `previews/<id>.html` file is a self-contained fragment with inline styles, 
 - **Apps** show the app window.
 
 All people, companies and figures in the previews are fictional sample content.
+
+**Phone layout:** the previews have inline styles, so the phone rules in `index.html` reach into them through a few class names: `wf-steps`, `wf-arrow` and `wf-notch` (workflow steps), `app-body` (app window) and `mail-indent` (email). If you move the previews into your own page, bring the `@media (max-width: 640px)` block along.
+
+## Connector logos: known exceptions
+
+The website follows the product: a template shows the connectors it works with today. These are deliberate exceptions, where the website shows a connector the product template doesn't mention yet:
+
+| Template | Logos beyond the product template |
+| --- | --- |
+| Calculate revenue accruals for close | Snowflake |
+| Reconcile revenue for the RPO report | Snowflake, Salesforce |
+| Check pricing against ASC 606 | Snowflake, Salesforce |
+| Find dormant SKUs to retire | Snowflake |
+
+They're already in `data/templates.json`. Please keep them as they are.

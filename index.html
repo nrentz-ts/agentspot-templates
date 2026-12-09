@@ -87,10 +87,44 @@
   .steps { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
   .steps li { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 22px; }
   .steps .n { width: 20px; height: 20px; border-radius: 50%; background: #4842A6; color: #fff; font-size: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .m-bar { display: none; }
+
+  /* Phones: the template opens as its own full-screen page with a back bar, and the previews stack. */
+  @media (max-width: 640px) {
+    main { padding: 24px 20px 64px; }
+    .pills.functions { margin: 0 -20px; padding: 0 20px; }
+    .search { width: 100%; }
+    .overlay { padding: 0; background: #fff; }
+    .backdrop { display: none; }
+    .dialog { width: 100%; min-height: 100%; border-radius: 0; box-shadow: none; padding: 0 20px 48px; }
+    .m-bar { display: flex; position: sticky; top: 0; z-index: 1; margin: 0 -20px 20px; padding: 12px 20px; background: rgba(255,255,255,.96); border-bottom: 1px solid #EFEFF3; }
+    .m-back { border: 0; background: none; padding: 4px 0; font: inherit; font-size: 15px; color: #4842A6; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+    .d-head { flex-wrap: wrap; gap: 14px; }
+    .d-head > img { width: 56px; height: 56px; }
+    .d-head-text { flex: 1 1 calc(100% - 70px); }
+    .d-head h2 { font-size: 21px; line-height: 27px; }
+    .d-cta { width: 100%; text-align: center; box-sizing: border-box; }
+    .tiles { grid-auto-flow: row; }
+    .d-section { margin: 36px 0 20px; }
+    /* Workflow previews: steps stack top to bottom, and the output frame points at the last one. */
+    .wf-steps { flex-direction: column !important; }
+    .wf-steps > div { flex: none !important; }
+    .wf-arrow { transform: rotate(90deg); }
+    .wf-notch { left: calc(50% - 7px) !important; }
+    /* App previews keep their desktop layout and scroll sideways inside the app window. */
+    .app-body { overflow-x: auto; }
+    /* Email previews: drop the desktop mail-client indent so the message gets the width. */
+    .mail-indent { padding-left: 18px !important; }
+  }
 </style>
 </head>
 <body>
 
+<!--
+  PLACEHOLDER: the site header and the hero below are stand-ins so this page runs on its own.
+  Replace both with the real thoughtspot.com header and hero. The nav items are not links,
+  and "Log in" goes nowhere.
+-->
 <header class="site-header">
   <b style="font-size: 18px">AgentSpot</b>
   <nav><span>Solutions</span><span class="active">Library</span><span>Pricing</span><span>Compare</span><span>Resources</span></nav>
@@ -174,6 +208,7 @@ async function openTemplate(id) {
   const preview = await fetch(t.preview).then((r) => r.text());
   $('dialog').setAttribute('aria-label', t.title);
   $('dialog').innerHTML = `
+<div class="m-bar"><button class="m-back" type="button"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>All templates</button></div>
 <div class="d-head">
   <img src="${t.avatar}" alt="">
   <div class="d-head-text">
@@ -198,17 +233,38 @@ ${preview}
   document.body.style.overflow = 'hidden';
 }
 
-function closeTemplate() {
+function hideTemplate() {
   $('overlay').hidden = true;
   document.body.style.overflow = '';
 }
+
+// Each template has its own link: the page URL plus #<template id>, for example
+// library#see-who-owes-you-a-reply-every-monday. The URL decides what is open, so the
+// browser's back button closes a template and a shared link opens it directly.
+// (Nice to have: the web team decides whether to keep this. See the README.)
+let openedFromLibrary = false;
+function syncWithUrl() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (DATA.templates.some((t) => t.id === id)) openTemplate(id);
+  else hideTemplate();
+}
+function showTemplate(id) {
+  openedFromLibrary = true;
+  location.hash = id; // adds a history entry; syncWithUrl opens it
+}
+function closeTemplate() {
+  if (openedFromLibrary) { openedFromLibrary = false; history.back(); return; } // back to the library entry
+  history.replaceState(null, '', location.pathname + location.search); // arrived on a shared link
+  hideTemplate();
+}
+window.addEventListener('hashchange', syncWithUrl);
 
 document.addEventListener('click', (e) => {
   const fn = e.target.closest('[data-fn]'), type = e.target.closest('[data-type]'), card = e.target.closest('.card');
   if (fn) { state.fn = fn.dataset.fn; renderFilters(); renderGrid(); }
   else if (type) { state.type = type.dataset.type; renderFilters(); renderGrid(); }
-  else if (card) openTemplate(card.dataset.id);
-  else if (e.target.closest('.backdrop')) closeTemplate();
+  else if (card) showTemplate(card.dataset.id);
+  else if (e.target.closest('.backdrop') || e.target.closest('.m-back')) closeTemplate();
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('overlay').hidden) closeTemplate(); });
 $('search').addEventListener('input', (e) => {
@@ -217,7 +273,7 @@ $('search').addEventListener('input', (e) => {
   renderGrid();
 });
 
-fetch('data/templates.json').then((r) => r.json()).then((d) => { DATA = d; renderFilters(); renderGrid(); });
+fetch('data/templates.json').then((r) => r.json()).then((d) => { DATA = d; renderFilters(); renderGrid(); syncWithUrl(); });
 </script>
 </body>
 </html>
