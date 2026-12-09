@@ -251,11 +251,7 @@ function renderFilters() {
 
 function renderGrid() {
   const list = shown();
-  // No total on the unfiltered view: "All templates". A number only once you filter or search.
-  const q = state.q.trim();
-  $('count').textContent = q ? `${list.length} ${list.length === 1 ? 'template matches' : 'templates match'} "${q}"`
-    : state.fn === 'All' && state.type === 'All' ? 'All templates'
-    : `${list.length} ${list.length === 1 ? 'template' : 'templates'}`;
+  $('count').textContent = list.length + (list.length === 1 ? ' item' : ' items');
   $('empty').hidden = list.length > 0;
   $('grid').innerHTML = list.map((t) => {
     // The chip shows the selected team when the template belongs to it, otherwise its first team.

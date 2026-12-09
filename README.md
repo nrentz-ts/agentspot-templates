@@ -51,7 +51,7 @@ The copy is final and approved: titles and descriptions are word for word from t
 - **Team filter** (top row of pills): one at a time. "All" shows everything. The row always stays on one line. When the screen is too narrow for all 11 pills, it scrolls sideways (swipe, trackpad or mouse wheel), and a fade with an arrow button appears on whichever side has more pills, so it also works with a plain mouse.
 - **Type filter** (second row): View all, Workflows, Agents, Apps, then search after a thin divider. It combines with the team filter.
 - **Search** (right after the type pills, "Search all templates"): matches the title and description. Typing a search resets both filters to All, so it searches the whole library.
-- **Count line**: "All templates" when nothing is filtered (no total on purpose). Once you filter: "10 templates". Once you search: "3 templates match "contract"". If nothing matches: "No templates match. Try another team or search word."
+- **Count**: "81 items", updated with the filters. If nothing matches: "No templates match. Try another team or search word."
 - **Template details**: clicking anywhere on a card opens its details. The page behind doesn't scroll while they're open.
   - **Desktop and tablet**: a pop-up that closes on a backdrop click or Esc.
   - **Phones (640px wide and under)**: a full-screen page with a sticky "‹ All templates" bar at the top to go back. The placeholder nav is hidden, and every preview has a phone layout: chat replies use the full width, stat tiles and KPIs stack, workflow steps run top to bottom, and wide apps rearrange (timelines become lists, side-by-side panels stack). Desktop and tablet are unchanged.
