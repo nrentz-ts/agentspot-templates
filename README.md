@@ -15,7 +15,7 @@ This repo is the working reference for how the library should look and behave. O
 | `data/templates.json` | All templates and their copy. **This is the source of truth for content.** |
 | `previews/<id>.html` | The "What you get" sample for each template, as an HTML fragment with inline styles. |
 | `assets/avatars/` | Agent avatars (`.webp`), the same ones as on thoughtspot.com/agentspot/library today. |
-| `assets/connectors/` | Logos of the 10 connectors the templates use: Google Workspace, Microsoft 365, Slack, Salesforce, Jira, Gong, GitHub, Zoom, Zendesk and HubSpot. |
+| `assets/connectors/` | Logos of the 11 connectors the templates use: Google Workspace, Microsoft 365, Slack, Salesforce, Snowflake, Jira, Gong, GitHub, Zoom, Zendesk and HubSpot. |
 
 The copy is final and approved: titles and descriptions are word for word from the approved template doc. Please don't edit the wording. Ask Nicolas Rentz if something needs to change.
 

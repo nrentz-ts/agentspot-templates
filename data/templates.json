@@ -33,6 +33,10 @@
       "name": "HubSpot",
       "icon": "assets/connectors/hubspot.png"
     },
+    "snowflake": {
+      "name": "Snowflake",
+      "icon": "assets/connectors/snowflake.png"
+    },
     "jira": {
       "name": "Jira",
       "icon": "assets/connectors/jira.svg"
@@ -1333,7 +1337,8 @@
       },
       "connectors": [
         "google",
-        "microsoft"
+        "microsoft",
+        "snowflake"
       ],
       "steps": [
         "Reads your sales transaction files: customer, SKU, source document and amount",
@@ -1395,7 +1400,9 @@
       },
       "connectors": [
         "google",
-        "microsoft"
+        "microsoft",
+        "snowflake",
+        "salesforce"
       ],
       "steps": [
         "Reads your forecast, arrangements, plan details and offering mapping files",
@@ -1426,7 +1433,9 @@
       },
       "connectors": [
         "google",
-        "microsoft"
+        "microsoft",
+        "snowflake",
+        "salesforce"
       ],
       "steps": [
         "Reads your sales transactions and your standalone selling price methodology memo",
@@ -1457,7 +1466,8 @@
       },
       "connectors": [
         "google",
-        "microsoft"
+        "microsoft",
+        "snowflake"
       ],
       "steps": [
         "Reads your sales order export for the last two fiscal years",
