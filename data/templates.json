@@ -6,7 +6,7 @@
     "IT",
     "Legal",
     "Marketing",
-    "People and HR",
+    "HR",
     "Product",
     "Sales",
     "Productivity"
@@ -1737,7 +1737,7 @@
       "title": "Spot hiring chances at competitors",
       "type": "Agent",
       "functions": [
-        "People and HR"
+        "HR"
       ],
       "description": "Checks competitors for layoffs, leadership exits, and other signals that open up hiring chances.",
       "timeSaved": {
@@ -1767,7 +1767,7 @@
       "title": "Write a job description",
       "type": "Agent",
       "functions": [
-        "People and HR"
+        "HR"
       ],
       "description": "Writes a ready-to-post job description, based on your existing ones when you have them.",
       "timeSaved": {
@@ -1797,7 +1797,7 @@
       "title": "Rank candidate profiles for a role",
       "type": "Agent",
       "functions": [
-        "People and HR"
+        "HR"
       ],
       "description": "Scores candidate profiles against a role's must-haves, ranks them, and flags what to probe in interviews.",
       "timeSaved": {
@@ -1827,7 +1827,7 @@
       "title": "Coach an interviewer from a transcript",
       "type": "Agent",
       "functions": [
-        "People and HR"
+        "HR"
       ],
       "description": "Reads an interview transcript and gives the interviewer short, practical feedback. It coaches the interviewer and never rates the candidate.",
       "timeSaved": {
@@ -1858,7 +1858,7 @@
       "title": "Recommend courses for your next skill",
       "type": "Agent",
       "functions": [
-        "People and HR"
+        "HR"
       ],
       "description": "Recommends courses and learning paths from your company's learning platform, with your own courses first.",
       "timeSaved": {
@@ -1888,7 +1888,7 @@
       "title": "Build an interview guide for a role",
       "type": "Agent",
       "functions": [
-        "People and HR"
+        "HR"
       ],
       "description": "Ask for one role and get an interview guide with questions, follow-up probes, a scoring rubric, and red flags. Good for designing a new interview loop.",
       "timeSaved": {
@@ -1919,7 +1919,7 @@
       "title": "See your candidate shortlist",
       "type": "App",
       "functions": [
-        "People and HR"
+        "HR"
       ],
       "description": "Ranks your candidate list against a job description, with evidence for each must-have and what to probe.",
       "timeSaved": {
@@ -1949,7 +1949,7 @@
       "title": "Get a guide before every interview",
       "type": "Workflow",
       "functions": [
-        "People and HR"
+        "HR"
       ],
       "description": "Before each interview on your calendar, adds an interviewer-ready guide for that candidate and role.",
       "timeSaved": {
