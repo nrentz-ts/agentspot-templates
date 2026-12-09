@@ -98,10 +98,16 @@
 
   /* Phones: the template opens as its own full-screen page with a back bar, and the previews stack. */
   @media (max-width: 640px) {
+    .site-header { padding: 12px 20px; }
+    .site-header nav { display: none; } /* placeholder nav; the real site brings its own phone menu */
+    .hero { padding: 40px 20px 32px; }
+    .hero h1 { font-size: 30px; line-height: 38px; }
     main { padding: 24px 20px 64px; }
     .pill-wrap { margin: 0 -20px; }
     .pills.functions { padding: 0 20px; }
     .search { width: 100%; }
+    .pills.types { width: 100%; gap: 5px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .pills.types .pill { padding: 8px 9px; font-size: 12px; white-space: nowrap; flex-shrink: 0; }
     .overlay { padding: 0; background: #fff; }
     .backdrop { display: none; }
     .dialog { width: 100%; min-height: 100%; border-radius: 0; box-shadow: none; padding: 0 20px 48px; }
@@ -112,7 +118,10 @@
     .d-head-text { flex: 1 1 calc(100% - 70px); }
     .d-head h2 { font-size: 21px; line-height: 27px; }
     .d-cta { width: 100%; text-align: center; box-sizing: border-box; }
-    .tiles { grid-auto-flow: row; }
+    .tiles { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .tile { padding: 14px; }
+    .tile.logos-tile { grid-column: 1 / -1; padding: 10px; }
+    .tile:only-child, .tile:nth-child(2):last-child { grid-column: auto; }
     .d-section { margin: 36px 0 20px; }
     /* Workflow previews: steps stack top to bottom, and the output frame points at the last one. */
     .wf-steps { flex-direction: column !important; }
@@ -128,6 +137,41 @@
     .rel-bar { order: 3; grid-column: 1 / -1; }
     .rel-meta { order: 4; grid-column: 1 / -1; }
     .vendor-grid, .vendor-checks { grid-template-columns: minmax(0, 1fr) !important; }
+    /* Shared preview blocks (chat, stat tiles, rows, KPIs): stack instead of squeezing. */
+    .x-chat-body { padding: 14px 12px 12px !important; }
+    .x-reply { flex-direction: column; gap: 6px !important; }
+    .x-reply > img { width: 28px !important; height: 28px !important; }
+    .x-reply > div { width: 100%; padding-top: 0 !important; }
+    .x-work { padding-left: 0 !important; }
+    .x-ask { max-width: 85% !important; }
+    .x-composer { margin: 0 12px 12px !important; }
+    .x-tiles, .x-kpis, .x-two { grid-template-columns: minmax(0, 1fr) !important; }
+    .x-tile { display: flex; align-items: baseline; gap: 8px; }
+    .x-tile br { display: none; }
+    .x-kpi { flex-direction: row !important; align-items: baseline; gap: 8px !important; }
+    .x-row { flex-direction: column; align-items: flex-start !important; gap: 4px !important; }
+    /* App previews: phone layouts for the wide apps. */
+    .day-tl { display: none !important; }
+    .day-list { display: block !important; margin-bottom: 10px; }
+    .day-cards, .ct-top, .bvc-grid, .fb-grid, .qt-grid { grid-template-columns: minmax(0, 1fr) !important; }
+    .bvc-score { flex-direction: row !important; justify-content: center; }
+    .bvc-score svg { width: 72px; height: 72px; }
+    .rq-row { grid-template-columns: minmax(0, 1fr) auto !important; row-gap: 4px !important; }
+    .rq-chip, .rq-title { grid-column: 1; }
+    .rq-bar { grid-column: 2; grid-row: 1 / span 2; }
+    .bv-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; row-gap: 4px !important; padding: 6px 0 !important; border-top: 1px solid #F3F3F6; }
+    .bv-name, .bv-val { grid-column: 1 / -1; }
+    .ct-big { flex-wrap: wrap; row-gap: 0 !important; }
+    .ct-tl { display: none !important; }
+    .ct-list { display: block !important; }
+    .cs-head { display: none !important; }
+    .cs-legend { display: block !important; }
+    .cs-grid { grid-template-columns: minmax(0, 1fr) repeat(5, 24px) !important; align-items: center !important; row-gap: 4px !important; }
+    .cs-name, .cs-chip { grid-column: 1; }
+    .cs-chip { margin-bottom: 8px; }
+    .fb-row { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 20px !important; }
+    /* Email header: drop the star / reply / more icons so the sender's name fits. */
+    .mail-icons { display: none !important; }
     /* Email previews: drop the desktop mail-client indent so the message gets the width. */
     .mail-indent { padding-left: 18px !important; }
   }
