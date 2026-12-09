@@ -25,7 +25,8 @@
 
   /* Library: filters and search */
   main { max-width: 1280px; margin: 0 auto; padding: 32px 40px 80px; box-sizing: border-box; }
-  .filters { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+  .filters { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+  .filters-sep { width: 1px; height: 24px; background: #ECDFD3; }
   .pills { display: flex; gap: 8px; flex-wrap: wrap; }
   /* Team filters stay on one line; on narrow screens they scroll sideways instead of wrapping. */
   .pill-wrap { margin: 0 -40px; }
@@ -42,8 +43,9 @@
   .pill { border: 1px solid #ECDFD3; background: #fff; color: #09090B; border-radius: 999px; padding: 9px 16px; font: inherit; font-size: 14px; cursor: pointer; }
   .pills.types .pill { padding: 10px 16px; font-size: 13px; display: flex; align-items: center; gap: 6px; }
   .pill[aria-pressed="true"] { border-color: #4842A6; background: #F3F2FF; color: #4842A6; }
+  .pill .n { margin-left: 6px; opacity: .5; }
   .pill .dot { width: 7px; height: 7px; border-radius: 50%; }
-  .search { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 520px; height: 52px; margin: 28px auto 0; box-sizing: border-box; border: 1px solid #ECDFD3; background: #fff; border-radius: 999px; padding: 0 20px; font-size: 16px; color: #71717A; box-shadow: 0 6px 24px rgba(72,66,166,.10); }
+  .search { display: flex; align-items: center; gap: 8px; width: 300px; height: 40px; box-sizing: border-box; border: 1px solid #ECDFD3; background: #fff; border-radius: 999px; padding: 0 14px; font-size: 14px; color: #71717A; }
   .search:focus-within { border-color: #4842A6; }
   .search svg { flex-shrink: 0; }
   .search input { border: 0; outline: 0; background: transparent; font: inherit; width: 100%; color: #09090B; }
@@ -107,7 +109,8 @@
     main { padding: 24px 20px 64px; }
     .pill-wrap { margin: 0 -20px; }
     .pills.functions { padding: 0 20px; }
-    .search { height: 48px; margin-top: 22px; font-size: 15px; }
+    .filters-sep { display: none; }
+    .search { width: 100%; }
     .pills.types { width: 100%; gap: 5px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
     .pills.types .pill { padding: 8px 9px; font-size: 12px; white-space: nowrap; flex-shrink: 0; }
     .overlay { padding: 0; background: #fff; }
@@ -183,8 +186,7 @@
 
 <!--
   PLACEHOLDER: the site header and the hero below are stand-ins so this page runs on its own.
-  Replace both with the real thoughtspot.com header and hero, but keep the search box at the
-  bottom of the hero: it belongs to the library. The nav items are not links,
+  Replace both with the real thoughtspot.com header and hero. The nav items are not links,
   and "Log in" goes nowhere.
 -->
 <header class="site-header">
@@ -196,10 +198,6 @@
 <section class="hero">
   <h1>A digital workforce for every team.</h1>
   <p>Browse purpose-built agents, workflows, and apps by team. Each one ships with a role, the judgment to act, and the connectors to do real work.</p>
-  <label class="search">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
-    <input id="search" placeholder="Search 81 templates" aria-label="Search the library">
-  </label>
 </section>
 
 <main>
@@ -209,6 +207,11 @@
   </div>
   <div class="filters">
     <div class="pills types" id="types" role="group" aria-label="Filter by type"></div>
+    <i class="filters-sep" aria-hidden="true"></i>
+    <label class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      <input id="search" placeholder="Search all templates" aria-label="Search all templates">
+    </label>
   </div>
   <p class="count" id="count"></p>
   <div class="grid" id="grid"></div>
@@ -240,16 +243,25 @@ function shown() {
     && (!words || (t.title + ' ' + t.description).toLowerCase().includes(words)));
 }
 
+// Team pills show how many templates each team has, within the selected type.
+function teamCount(f) {
+  return DATA.templates.filter((t) => t.functions.includes(f) && (state.type === 'All' || t.type === state.type)).length;
+}
+
 function renderFilters() {
   $('functions').innerHTML = ['All', ...DATA.functions].map((f) =>
-    `<button class="pill" data-fn="${esc(f)}" aria-pressed="${state.fn === f}">${esc(f)}</button>`).join('');
+    `<button class="pill" data-fn="${esc(f)}" aria-pressed="${state.fn === f}">${esc(f)}${f === 'All' ? '' : `<span class="n">${teamCount(f)}</span>`}</button>`).join('');
   $('types').innerHTML = TYPE_FILTERS.map(([k, label]) =>
     `<button class="pill" data-type="${k}" aria-pressed="${state.type === k}">${TYPE_DOTS[k] ? `<i class="dot" style="background: ${TYPE_DOTS[k]}"></i>` : ''}${label}</button>`).join('');
 }
 
 function renderGrid() {
   const list = shown();
-  $('count').textContent = list.length + (list.length === 1 ? ' item' : ' items');
+  // No total on the unfiltered view: "All templates". A number only once you filter or search.
+  const q = state.q.trim();
+  $('count').textContent = q ? `${list.length} ${list.length === 1 ? 'template matches' : 'templates match'} "${q}"`
+    : state.fn === 'All' && state.type === 'All' ? 'All templates'
+    : `${list.length} ${list.length === 1 ? 'template' : 'templates'}`;
   $('empty').hidden = list.length > 0;
   $('grid').innerHTML = list.map((t) => {
     // The chip shows the selected team when the template belongs to it, otherwise its first team.
