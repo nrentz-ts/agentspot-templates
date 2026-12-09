@@ -48,13 +48,13 @@ The copy is final and approved: titles and descriptions are word for word from t
 
 ## Behavior
 
-- **Team filter** (top row of pills): one at a time. "All" shows everything. The row always stays on one line: on screens too narrow for all 11 pills it scrolls sideways.
+- **Team filter** (top row of pills): one at a time. "All" shows everything. The row always stays on one line. When the screen is too narrow for all 11 pills, it scrolls sideways (swipe, trackpad or mouse wheel), and a fade with an arrow button appears on whichever side has more pills, so it also works with a plain mouse.
 - **Type filter** (second row, with search on the right): View all, Workflows, Agents, Apps. It combines with the team filter.
 - **Search**: matches the title and description. Typing a search resets both filters to All, so it searches the whole library.
 - **Count**: "81 items", updated with the filters. If nothing matches: "No templates match. Try another team or search word."
 - **Template details**: clicking anywhere on a card opens its details. The page behind doesn't scroll while they're open.
   - **Desktop and tablet**: a pop-up that closes on a backdrop click or Esc.
-  - **Phones (640px wide and under)**: a full-screen page with a sticky "‹ All templates" bar at the top to go back. Workflow steps stack top to bottom, and wide app previews scroll sideways inside their window.
+  - **Phones (640px wide and under)**: a full-screen page with a sticky "‹ All templates" bar at the top to go back. Workflow steps stack top to bottom, and the two widest app previews rearrange to fit (one customer per block, risk checks in a single column).
 - **"Try it now"**: the black buttons (in the site header and at the top right of the template details) go to the sign-up page, https://www.thoughtspot.com/agentspot/try-now. They don't open the specific template.
 - **A link per template (nice to have, your call):** each template has its own URL, the page address plus `#<id>`, for example `…/library#see-who-owes-you-a-reply-every-monday`. Opening that link opens the template directly, and the browser's back button closes it. It's built and working here, but **the web team decides whether to keep it**: it's not required for launch, and you may prefer real pages per template (`/library/<id>`), which search engines can index. The code is the `syncWithUrl` part of `index.html`; leave it out and everything else still works.
 
@@ -94,7 +94,7 @@ Each `previews/<id>.html` file is a self-contained fragment with inline styles, 
 
 All people, companies and figures in the previews are fictional sample content.
 
-**Phone layout:** the previews have inline styles, so the phone rules in `index.html` reach into them through a few class names: `wf-steps`, `wf-arrow` and `wf-notch` (workflow steps), `app-body` (app window) and `mail-indent` (email). If you move the previews into your own page, bring the `@media (max-width: 640px)` block along.
+**Phone layout:** the previews have inline styles, so the phone rules in `index.html` reach into them through a few class names: `wf-steps`, `wf-arrow` and `wf-notch` (workflow steps), `win-sub`, `rel-*` and `vendor-*` (app previews) and `mail-indent` (email). If you move the previews into your own page, bring the `@media (max-width: 640px)` block along.
 
 ## Connector logos: known exceptions
 

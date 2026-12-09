@@ -28,7 +28,14 @@
   .filters { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
   .pills { display: flex; gap: 8px; flex-wrap: wrap; }
   /* Team filters stay on one line; on narrow screens they scroll sideways instead of wrapping. */
-  .pills.functions { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -40px; padding: 0 40px; }
+  .pill-wrap { margin: 0 -40px; }
+  .pills.functions { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 0 40px; }
+  .pill-wrap { position: relative; }
+  .pill-arrow { display: none; position: absolute; top: 0; bottom: 0; width: 72px; border: 0; padding: 0; cursor: pointer; z-index: 1; align-items: center; }
+  .pill-arrow.l { left: 0; justify-content: flex-start; padding-left: 12px; background: linear-gradient(to right, #FEF3EA 45%, rgba(254,243,234,0)); }
+  .pill-arrow.r { right: 0; justify-content: flex-end; padding-right: 12px; background: linear-gradient(to left, #FEF3EA 45%, rgba(254,243,234,0)); }
+  .pill-arrow span { width: 32px; height: 32px; border-radius: 50%; background: #fff; border: 1px solid #ECDFD3; display: flex; align-items: center; justify-content: center; color: #4842A6; box-shadow: 0 1px 4px rgba(11,16,38,.08); }
+  .pill-wrap.can-l .pill-arrow.l, .pill-wrap.can-r .pill-arrow.r { display: flex; }
   .pills.functions::-webkit-scrollbar { display: none; }
   .pills.functions .pill { white-space: nowrap; flex-shrink: 0; }
   .pills.types { font-family: 'Geist Mono', monospace; font-size: 13px; }
@@ -92,7 +99,8 @@
   /* Phones: the template opens as its own full-screen page with a back bar, and the previews stack. */
   @media (max-width: 640px) {
     main { padding: 24px 20px 64px; }
-    .pills.functions { margin: 0 -20px; padding: 0 20px; }
+    .pill-wrap { margin: 0 -20px; }
+    .pills.functions { padding: 0 20px; }
     .search { width: 100%; }
     .overlay { padding: 0; background: #fff; }
     .backdrop { display: none; }
@@ -111,8 +119,15 @@
     .wf-steps > div { flex: none !important; }
     .wf-arrow { transform: rotate(90deg); }
     .wf-notch { left: calc(50% - 7px) !important; }
-    /* App previews keep their desktop layout and scroll sideways inside the app window. */
-    .app-body { overflow-x: auto; }
+    /* App previews: rearrange the two wide apps so nothing scrolls sideways. */
+    .win-sub { display: none; }
+    .rel-head { flex-direction: column; gap: 2px; margin-bottom: 8px !important; }
+    .rel-row { grid-template-columns: minmax(0, 1fr) auto !important; row-gap: 6px !important; padding: 10px 0 !important; }
+    .rel-name { order: 1; }
+    .rel-chip { order: 2; }
+    .rel-bar { order: 3; grid-column: 1 / -1; }
+    .rel-meta { order: 4; grid-column: 1 / -1; }
+    .vendor-grid, .vendor-checks { grid-template-columns: minmax(0, 1fr) !important; }
     /* Email previews: drop the desktop mail-client indent so the message gets the width. */
     .mail-indent { padding-left: 18px !important; }
   }
@@ -137,7 +152,10 @@
 </section>
 
 <main>
-  <div class="pills functions" id="functions" role="group" aria-label="Filter by team"></div>
+  <div class="pill-wrap">
+    <div class="pills functions pill-scroll" id="functions" role="group" aria-label="Filter by team"></div>
+    <button class="pill-arrow l" type="button" aria-label="Show previous teams"><span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></button><button class="pill-arrow r" type="button" aria-label="Show more teams"><span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></button>
+  </div>
   <div class="filters">
     <div class="pills types" id="types" role="group" aria-label="Filter by type"></div>
     <label class="search">
@@ -274,6 +292,38 @@ $('search').addEventListener('input', (e) => {
 });
 
 fetch('data/templates.json').then((r) => r.json()).then((d) => { DATA = d; renderFilters(); renderGrid(); syncWithUrl(); });
+</script>
+<script>
+// Team filter row: one line that scrolls sideways when the screen is too narrow.
+// Arrow buttons and a soft fade appear on whichever side has more pills, so the row
+// also works with a mouse, and a normal mouse wheel scrolls it sideways.
+(function () {
+  function update(wrap) {
+    var row = wrap.querySelector('.pill-scroll');
+    if (!row) return;
+    wrap.classList.toggle('can-l', row.scrollLeft > 2);
+    wrap.classList.toggle('can-r', row.scrollLeft + row.clientWidth < row.scrollWidth - 2);
+  }
+  function updateAll() { document.querySelectorAll('.pill-wrap').forEach(update); }
+  document.addEventListener('click', function (e) {
+    var arrow = e.target.closest && e.target.closest('.pill-arrow');
+    if (!arrow) return;
+    var row = arrow.closest('.pill-wrap').querySelector('.pill-scroll');
+    row.scrollBy({ left: (arrow.classList.contains('r') ? 1 : -1) * row.clientWidth * 0.7, behavior: 'smooth' });
+  });
+  document.addEventListener('scroll', function (e) {
+    if (e.target.classList && e.target.classList.contains('pill-scroll')) update(e.target.closest('.pill-wrap'));
+  }, true);
+  document.addEventListener('wheel', function (e) {
+    var row = e.target.closest && e.target.closest('.pill-scroll');
+    if (!row || row.scrollWidth <= row.clientWidth || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+    row.scrollLeft += e.deltaY;
+    e.preventDefault();
+  }, { passive: false });
+  window.addEventListener('resize', updateAll);
+  window.addEventListener('load', updateAll);
+  new MutationObserver(updateAll).observe(document.documentElement, { childList: true, subtree: true });
+})();
 </script>
 </body>
 </html>
