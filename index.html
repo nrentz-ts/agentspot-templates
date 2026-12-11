@@ -50,6 +50,11 @@
   .search input { border: 0; outline: 0; background: transparent; font: inherit; width: 100%; color: #09090B; }
   .count { margin: 20px 0 16px; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #A0714F; }
   .empty { font-size: 15px; color: #5B5B66; }
+  .more-wrap { display: flex; justify-content: center; margin-top: 28px; }
+  .more-wrap[hidden] { display: none; }
+  .more { height: 42px; padding: 0 28px; border: 1px solid #E4E0EE; border-radius: 999px; background: #fff; font: inherit; font-size: 14px; font-weight: 500; color: #09090B; cursor: pointer; transition: border-color .2s, color .2s; }
+  .more:hover { border-color: #4842A6; color: #4842A6; }
+  .more:focus-visible { outline: 2px solid #4842A6; outline-offset: 2px; }
   .disclaimer { margin-top: 28px; font-size: 12px; color: #71717A; }
 
   /* Card */
@@ -218,6 +223,7 @@
   </div>
   <p class="count" id="count"></p>
   <div class="grid" id="grid"></div>
+  <div class="more-wrap" id="more-wrap" hidden><button class="more" id="more" type="button">Show more</button></div>
   <p class="empty" id="empty" hidden>No templates match. Try another team or search word.</p>
   <p class="disclaimer">All figures, companies and people are sample content.</p>
 </main>
@@ -231,7 +237,8 @@
 // Everything on this page is rendered from data/templates.json and previews/*.html.
 const TYPE_DOTS = { Agent: '#8B7FE8', Workflow: '#F08A4B', App: '#3DBE8B' };
 const TYPE_FILTERS = [['All', 'View all'], ['Workflow', 'Workflows'], ['Agent', 'Agents'], ['App', 'Apps']];
-const state = { fn: 'All', type: 'All', q: '' };
+const PAGE = 16; // cards shown at first, and added by each "Show more"
+const state = { fn: 'All', type: 'All', q: '', limit: PAGE };
 let DATA;
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -257,7 +264,8 @@ function renderGrid() {
   const list = shown();
   $('count').textContent = list.length + (list.length === 1 ? ' item' : ' items');
   $('empty').hidden = list.length > 0;
-  $('grid').innerHTML = list.map((t) => {
+  $('more-wrap').hidden = list.length <= state.limit;
+  $('grid').innerHTML = list.slice(0, state.limit).map((t) => {
     // The chip shows the selected team when the template belongs to it, otherwise its first team.
     const fn = state.fn !== 'All' && t.functions.includes(state.fn) ? state.fn : t.functions[0];
     return `<button class="card" data-id="${t.id}" aria-haspopup="dialog">
@@ -332,14 +340,16 @@ window.addEventListener('hashchange', syncWithUrl);
 
 document.addEventListener('click', (e) => {
   const fn = e.target.closest('[data-fn]'), type = e.target.closest('[data-type]'), card = e.target.closest('.card');
-  if (fn) { state.fn = fn.dataset.fn; renderFilters(); renderGrid(); }
-  else if (type) { state.type = type.dataset.type; renderFilters(); renderGrid(); }
+  if (fn) { state.fn = fn.dataset.fn; state.limit = PAGE; renderFilters(); renderGrid(); }
+  else if (type) { state.type = type.dataset.type; state.limit = PAGE; renderFilters(); renderGrid(); }
+  else if (e.target.closest('#more')) { state.limit += PAGE; renderGrid(); }
   else if (card) showTemplate(card.dataset.id);
   else if (e.target.closest('.backdrop') || e.target.closest('.m-back')) closeTemplate();
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('overlay').hidden) closeTemplate(); });
 $('search').addEventListener('input', (e) => {
   state.q = e.target.value;
+  state.limit = PAGE;
   if (state.q.trim()) { state.fn = 'All'; state.type = 'All'; renderFilters(); } // search looks across the whole library
   renderGrid();
 });
