@@ -56,6 +56,19 @@
   .more:hover { border-color: #4842A6; color: #4842A6; }
   .more:focus-visible { outline: 2px solid #4842A6; outline-offset: 2px; }
 
+  /* Build your own: the last tile of every list, modeled on the product's dashed "Create new" button */
+  .build { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 270px; padding: 18px; border-radius: 20px; border: 1.5px dashed #C9C3E6; background: transparent; text-align: center; text-decoration: none; color: #09090B; transition: box-shadow .15s, transform .15s, border-color .15s, background .15s; }
+  .build:hover { box-shadow: 0 12px 32px rgba(72,66,166,.16); transform: translateY(-2px); border-color: #4842A6; background: rgba(255,255,255,.55); color: #09090B; }
+  .build:focus-visible { outline: 2px solid #4842A6; outline-offset: 2px; }
+  .build-plus { width: 48px; height: 48px; border-radius: 999px; background: #fff; color: #09090B; box-shadow: 0 1px 3px rgba(9,9,11,.12); display: flex; align-items: center; justify-content: center; transition: transform .3s; }
+  .build-plus svg { transition: transform .2s ease-out; }
+  .build:hover .build-plus { transform: scale(1.1); }
+  .build:hover .build-plus svg { transform: rotate(90deg); }
+  .build-title { font-size: 18px; font-weight: 500; line-height: 24px; }
+  .build-desc { font-size: 14px; line-height: 21px; color: #5B5B66; max-width: 240px; }
+  .build-go { font-size: 14px; font-weight: 500; color: #4842A6; }
+  @media (prefers-reduced-motion: reduce) { .build, .build-plus, .build-plus svg { transition: none; } }
+
   /* Card */
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
   .card { text-align: left; font: inherit; color: inherit; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; min-height: 270px; padding: 18px; border-radius: 20px; border: 1px solid rgba(247,169,138,.6); background: linear-gradient(#F3F2FF, #fff 55%); transition: box-shadow .15s, transform .15s; }
@@ -277,7 +290,17 @@ function renderGrid() {
     <span class="card-row"><span class="logos">${logosHtml(t.connectors)}</span><span class="card-cta">See details<span class="arrow" aria-hidden="true">→</span></span></span>
   </span>
 </button>`;
-  }).join('');
+  }).join('') + (list.length <= state.limit ? buildTile() : '');
+}
+
+const BUILD_NOUN = { All: '', Agent: ' agent', Workflow: ' workflow', App: ' app' };
+function buildTile() {
+  return `<a class="build" href="https://www.thoughtspot.com/agentspot/try-now">
+  <span class="build-plus"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span>
+  <span class="build-title">Build your own${BUILD_NOUN[state.type]}</span>
+  <span class="build-desc">Have something else in mind? AgentSpot will set it up with you.</span>
+  <span class="build-go">Try it now <span aria-hidden="true">→</span></span>
+</a>`;
 }
 
 async function openTemplate(id) {
